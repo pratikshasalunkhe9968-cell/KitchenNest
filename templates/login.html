@@ -1,0 +1,955 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - KitchenNest{% endblock %}
+
+{% block content %}
+
+<style>
+
+    /* =========================================================
+       LOGIN PAGE
+    ========================================================= */
+
+    .login-page {
+        min-height: calc(100vh - 70px);
+
+        display: flex;
+
+        background: #fffaf5;
+
+        overflow: hidden;
+    }
+
+
+    /* =========================================================
+       LEFT IMAGE SECTION
+    ========================================================= */
+
+    .login-image-section {
+        width: 50%;
+        min-height: calc(100vh - 70px);
+
+        position: relative;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 50px;
+
+        background:
+            linear-gradient(
+                135deg,
+                rgba(35, 20, 12, 0.72),
+                rgba(121, 55, 15, 0.48)
+            ),
+            url('{% static "images/login-bg.png" %}');
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+
+    .login-image-section::before {
+        content: "";
+
+        position: absolute;
+
+        width: 300px;
+        height: 300px;
+
+        top: -130px;
+        left: -130px;
+
+        border-radius: 50%;
+
+        border: 1px solid rgba(255,255,255,0.20);
+    }
+
+
+    .login-image-section::after {
+        content: "";
+
+        position: absolute;
+
+        width: 420px;
+        height: 420px;
+
+        right: -220px;
+        bottom: -250px;
+
+        border-radius: 50%;
+
+        border: 1px solid rgba(255,255,255,0.16);
+    }
+
+
+    /* =========================================================
+       LEFT CONTENT
+    ========================================================= */
+
+    .login-image-content {
+        position: relative;
+
+        z-index: 2;
+
+        max-width: 530px;
+
+        text-align: center;
+
+        color: #fff;
+
+        animation: loginFadeUp 0.8s ease;
+    }
+
+
+    .login-food-badge {
+        display: inline-flex;
+
+        align-items: center;
+        gap: 8px;
+
+        padding: 9px 17px;
+
+        margin-bottom: 22px;
+
+        border-radius: 50px;
+
+        background: rgba(255,255,255,0.14);
+
+        border: 1px solid rgba(255,255,255,0.25);
+
+        backdrop-filter: blur(10px);
+
+        font-size: 12px;
+        font-weight: 800;
+
+        letter-spacing: 1px;
+    }
+
+
+    .login-image-content h1 {
+        margin: 0 0 17px;
+
+        color: #fff;
+
+        font-size: 56px;
+
+        font-weight: 900;
+
+        letter-spacing: -1.5px;
+    }
+
+
+    .login-image-content h1 span {
+        color: #fed7aa;
+    }
+
+
+    .login-image-content p {
+        max-width: 450px;
+
+        margin: 0 auto;
+
+        color: rgba(255,255,255,0.90);
+
+        font-size: 17px;
+
+        line-height: 1.75;
+    }
+
+
+    .login-features {
+        display: flex;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 10px;
+
+        margin-top: 28px;
+    }
+
+
+    .login-feature {
+        padding: 8px 13px;
+
+        border-radius: 30px;
+
+        background: rgba(255,255,255,0.12);
+
+        border: 1px solid rgba(255,255,255,0.18);
+
+        color: #fff;
+
+        font-size: 12px;
+
+        font-weight: 600;
+
+        backdrop-filter: blur(8px);
+    }
+
+
+    /* =========================================================
+       RIGHT FORM SECTION
+    ========================================================= */
+
+    .login-form-section {
+        width: 50%;
+        min-height: calc(100vh - 70px);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 50px;
+
+        background:
+            radial-gradient(
+                circle at top right,
+                rgba(249,115,22,0.10),
+                transparent 35%
+            ),
+            linear-gradient(
+                135deg,
+                #fffaf5 0%,
+                #ffffff 60%,
+                #fff2e3 100%
+            );
+    }
+
+
+    /* =========================================================
+       FORM CONTENT
+    ========================================================= */
+
+    .login-content {
+        width: 100%;
+
+        max-width: 440px;
+
+        animation: loginFadeUp 0.8s ease;
+    }
+
+
+    .login-top-icon {
+        width: 58px;
+        height: 58px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        margin-bottom: 18px;
+
+        border-radius: 17px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #fff0e3,
+                #ffe0c5
+            );
+
+        box-shadow:
+            0 10px 25px rgba(249,115,22,0.10);
+
+        font-size: 27px;
+    }
+
+
+    .login-brand {
+        margin-bottom: 5px;
+
+        color: #f97316;
+
+        font-size: 17px;
+
+        font-weight: 900;
+
+        letter-spacing: 1.5px;
+
+        text-transform: uppercase;
+    }
+
+
+    .login-title {
+        margin: 0 0 8px;
+
+        color: #261b15;
+
+        font-size: 34px;
+
+        font-weight: 900;
+
+        letter-spacing: -0.7px;
+    }
+
+
+    .login-subtitle {
+        margin: 0 0 28px;
+
+        color: #777;
+
+        font-size: 14px;
+
+        line-height: 1.6;
+    }
+
+
+    /* =========================================================
+       ERROR
+    ========================================================= */
+
+    .login-error {
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+        margin-bottom: 20px;
+
+        padding: 13px 15px;
+
+        border-radius: 12px;
+
+        background: #fff1f1;
+
+        border: 1px solid #fecaca;
+
+        color: #c62828;
+
+        font-size: 13px;
+
+        line-height: 1.5;
+    }
+
+
+    .login-error::before {
+        content: "⚠️";
+    }
+
+
+    .login-error ul {
+        margin: 0;
+        padding-left: 16px;
+    }
+
+
+    /* =========================================================
+       FORM GROUP
+    ========================================================= */
+
+    .login-form-group {
+        margin-bottom: 20px;
+    }
+
+
+    .login-label {
+        display: block;
+
+        margin-bottom: 8px;
+
+        color: #332720;
+
+        font-size: 13px;
+
+        font-weight: 800;
+    }
+
+
+    .login-required {
+        color: #f97316;
+    }
+
+
+    /* =========================================================
+       INPUTS
+    ========================================================= */
+
+    .login-input {
+        width: 100%;
+
+        height: 52px;
+
+        padding: 13px 15px;
+
+        border: 1px solid #ded6cf;
+
+        border-radius: 13px;
+
+        outline: none;
+
+        background: #fff;
+
+        color: #2d211b;
+
+        font-size: 14px;
+
+        transition: all 0.25s ease;
+
+        box-sizing: border-box;
+    }
+
+
+    .login-input::placeholder {
+        color: #aaa;
+    }
+
+
+    .login-input:hover {
+        border-color: #cfc3ba;
+    }
+
+
+    .login-input:focus {
+        border-color: #f97316;
+
+        box-shadow:
+            0 0 0 4px rgba(249,115,22,0.10);
+    }
+
+
+    /* =========================================================
+       DJANGO FORM DEFAULT INPUT FIX
+    ========================================================= */
+
+    .login-form-group input[type="text"],
+    .login-form-group input[type="password"],
+    .login-form-group input[type="email"] {
+        width: 100%;
+
+        height: 52px;
+
+        padding: 13px 15px;
+
+        border: 1px solid #ded6cf;
+
+        border-radius: 13px;
+
+        outline: none;
+
+        background: #fff;
+
+        color: #2d211b;
+
+        font-size: 14px;
+
+        box-sizing: border-box;
+
+        transition: all 0.25s ease;
+    }
+
+
+    .login-form-group input[type="text"]:focus,
+    .login-form-group input[type="password"]:focus,
+    .login-form-group input[type="email"]:focus {
+        border-color: #f97316;
+
+        box-shadow:
+            0 0 0 4px rgba(249,115,22,0.10);
+    }
+
+
+    /* =========================================================
+       FIELD ERRORS
+    ========================================================= */
+
+    .login-field-error {
+        margin-top: 6px;
+
+        color: #dc2626;
+
+        font-size: 12px;
+    }
+
+
+    /* =========================================================
+       LOGIN BUTTON
+    ========================================================= */
+
+    .login-btn {
+        width: 100%;
+
+        min-height: 54px;
+
+        margin-top: 4px;
+
+        border: none;
+
+        border-radius: 13px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #f97316,
+                #ea580c
+            );
+
+        color: #fff;
+
+        font-size: 15px;
+
+        font-weight: 800;
+
+        cursor: pointer;
+
+        box-shadow:
+            0 10px 22px rgba(249,115,22,0.20);
+
+        transition: all 0.3s ease;
+    }
+
+
+    .login-btn:hover {
+        transform: translateY(-2px);
+
+        box-shadow:
+            0 14px 28px rgba(249,115,22,0.28);
+    }
+
+
+    .login-btn:active {
+        transform: translateY(0);
+    }
+
+
+    /* =========================================================
+       DIVIDER
+    ========================================================= */
+
+    .login-divider {
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+        margin: 25px 0;
+    }
+
+
+    .login-divider::before,
+    .login-divider::after {
+        content: "";
+
+        flex: 1;
+
+        height: 1px;
+
+        background: #ebe3dc;
+    }
+
+
+    .login-divider span {
+        color: #aaa;
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        text-transform: uppercase;
+
+        letter-spacing: 1px;
+    }
+
+
+    /* =========================================================
+       REGISTER
+    ========================================================= */
+
+    .register-box {
+        padding: 16px;
+
+        text-align: center;
+
+        border-radius: 14px;
+
+        background: rgba(255,255,255,0.72);
+
+        border: 1px solid #eee4dc;
+    }
+
+
+    .register-text {
+        margin: 0;
+
+        color: #777;
+
+        font-size: 13px;
+    }
+
+
+    .register-text a {
+        color: #f97316;
+
+        font-weight: 800;
+
+        text-decoration: none;
+
+        transition: 0.2s ease;
+    }
+
+
+    .register-text a:hover {
+        color: #ea580c;
+
+        text-decoration: underline;
+    }
+
+
+    /* =========================================================
+       SECURITY NOTE
+    ========================================================= */
+
+    .login-security {
+        margin-top: 18px;
+
+        text-align: center;
+
+        color: #999;
+
+        font-size: 11px;
+    }
+
+
+    /* =========================================================
+       ANIMATION
+    ========================================================= */
+
+    @keyframes loginFadeUp {
+
+        from {
+            opacity: 0;
+
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+    }
+
+
+    /* =========================================================
+       TABLET
+    ========================================================= */
+
+    @media (max-width: 991px) {
+
+        .login-page {
+            flex-direction: column;
+        }
+
+
+        .login-image-section {
+            width: 100%;
+
+            min-height: 390px;
+
+            padding: 40px 25px;
+        }
+
+
+        .login-form-section {
+            width: 100%;
+
+            min-height: auto;
+
+            padding: 55px 30px;
+        }
+
+    }
+
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 576px) {
+
+        .login-image-section {
+            min-height: 310px;
+
+            padding: 30px 20px;
+        }
+
+
+        .login-image-content h1 {
+            font-size: 39px;
+        }
+
+
+        .login-image-content p {
+            font-size: 14px;
+        }
+
+
+        .login-food-badge {
+            font-size: 10px;
+
+            padding: 8px 13px;
+        }
+
+
+        .login-features {
+            gap: 7px;
+
+            margin-top: 20px;
+        }
+
+
+        .login-feature {
+            padding: 7px 10px;
+
+            font-size: 10px;
+        }
+
+
+        .login-form-section {
+            padding: 40px 20px;
+        }
+
+
+        .login-title {
+            font-size: 28px;
+        }
+
+
+        .login-content {
+            max-width: 100%;
+        }
+
+    }
+
+</style>
+
+
+<!-- =========================================================
+     LOGIN PAGE
+========================================================= -->
+
+<div class="login-page">
+
+
+    <!-- =====================================================
+         LEFT IMAGE
+    ====================================================== -->
+
+    <section class="login-image-section">
+
+        <div class="login-image-content">
+
+            <div class="login-food-badge">
+                ❤️ WELCOME TO KITCHENNEST
+            </div>
+
+
+            <h1>
+                Kitchen<span>Nest</span>
+            </h1>
+
+
+            <p>
+                Discover delicious homemade food
+                prepared with love by talented
+                home chefs from your community.
+            </p>
+
+
+            <div class="login-features">
+
+                <span class="login-feature">
+                    🏠 Homemade
+                </span>
+
+                <span class="login-feature">
+                    🥘 Fresh Food
+                </span>
+
+                <span class="login-feature">
+                    👨‍🍳 Home Chefs
+                </span>
+
+                <span class="login-feature">
+                    ❤️ Made With Love
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         RIGHT LOGIN FORM
+    ====================================================== -->
+
+    <section class="login-form-section">
+
+        <div class="login-content">
+
+
+            <div class="login-top-icon">
+                🔐
+            </div>
+
+
+            <div class="login-brand">
+                KitchenNest
+            </div>
+
+
+            <h2 class="login-title">
+                Welcome Back 👋
+            </h2>
+
+
+            <p class="login-subtitle">
+                Login to your account and continue
+                your homemade food journey.
+            </p>
+
+
+            <!-- =================================================
+                 NON FIELD ERRORS
+            ================================================== -->
+
+            {% if form.non_field_errors %}
+
+                <div class="login-error">
+
+                    <div>
+                        {{ form.non_field_errors }}
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- =================================================
+                 LOGIN FORM
+            ================================================== -->
+
+            <form
+                method="POST"
+                action="{% url 'login' %}"
+                autocomplete="on"
+            >
+
+                {% csrf_token %}
+
+
+                <!-- USERNAME -->
+
+                <div class="login-form-group">
+
+                    <label
+                        class="login-label"
+                        for="{{ form.username.id_for_label }}"
+                    >
+                        Username
+                        <span class="login-required">*</span>
+                    </label>
+
+
+                    {{ form.username }}
+
+
+                    {% if form.username.errors %}
+
+                        <div class="login-field-error">
+                            {{ form.username.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="login-form-group">
+
+                    <label
+                        class="login-label"
+                        for="{{ form.password.id_for_label }}"
+                    >
+                        Password
+                        <span class="login-required">*</span>
+                    </label>
+
+
+                    {{ form.password }}
+
+
+                    {% if form.password.errors %}
+
+                        <div class="login-field-error">
+                            {{ form.password.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-btn"
+                >
+                    🔐 Login to KitchenNest
+                </button>
+
+            </form>
+
+
+            <!-- DIVIDER -->
+
+            <div class="login-divider">
+                <span>New to KitchenNest?</span>
+            </div>
+
+
+            <!-- REGISTER -->
+
+            <div class="register-box">
+
+                <p class="register-text">
+
+                    Don't have an account?
+
+                    <a href="{% url 'register' %}">
+                        Create Account
+                    </a>
+
+                </p>
+
+            </div>
+
+
+            <!-- SECURITY -->
+
+            <div class="login-security">
+                🔒 Your account information is protected.
+            </div>
+
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

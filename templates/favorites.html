@@ -1,0 +1,1088 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Favorites - KitchenNest{% endblock %}
+
+{% block content %}
+
+<style>
+    /* =====================================================
+       KITCHENNEST FAVORITES PAGE
+       ===================================================== */
+
+    .favorites-page {
+        background: #fffaf5;
+        min-height: 100vh;
+        padding-bottom: 90px;
+        overflow: hidden;
+    }
+
+    /* =====================================================
+       HERO
+       ===================================================== */
+
+    .favorites-hero {
+        min-height: 360px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+
+        background:
+            linear-gradient(
+                135deg,
+                rgba(35, 18, 8, 0.82),
+                rgba(111, 45, 10, 0.62)
+            ),
+            url('{% static "images/favorites-bg.png" %}');
+
+        background-size: cover;
+        background-position: center;
+    }
+
+    .favorites-hero::before {
+        content: "";
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+        top: -120px;
+        left: -80px;
+    }
+
+    .favorites-hero::after {
+        content: "";
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        border: 2px solid rgba(255, 255, 255, 0.10);
+        border-radius: 50%;
+        right: -130px;
+        bottom: -170px;
+    }
+
+    .favorites-hero-content {
+        position: relative;
+        z-index: 2;
+        color: white;
+        padding: 50px 20px;
+        max-width: 800px;
+    }
+
+    .favorites-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 17px;
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.13);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(8px);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+    }
+
+    .favorites-hero-content h1 {
+        font-size: 50px;
+        font-weight: 900;
+        line-height: 1.1;
+        margin: 0 0 16px;
+        text-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .favorites-hero-content p {
+        max-width: 650px;
+        margin: 0 auto;
+        color: #fff7ef;
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    /* =====================================================
+       CONTENT
+       ===================================================== */
+
+    .favorites-content {
+        padding-top: 65px;
+    }
+
+    .favorites-heading-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 20px;
+        margin-bottom: 32px;
+    }
+
+    .favorites-title-wrap {
+        position: relative;
+    }
+
+    .favorites-mini-label {
+        color: #f97316;
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 7px;
+    }
+
+    .favorites-title {
+        font-size: 32px;
+        font-weight: 900;
+        color: #24170f;
+        margin: 0 0 8px;
+    }
+
+    .favorites-subtitle {
+        color: #7b7068;
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .favorites-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        background: #fff0e3;
+        color: #ea580c;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    /* =====================================================
+       FAVORITE CARD
+       ===================================================== */
+
+    .favorite-card {
+        height: 100%;
+        background: #ffffff;
+        border: 1px solid #f5e8dc;
+        border-radius: 22px;
+        overflow: hidden;
+        position: relative;
+
+        box-shadow:
+            0 8px 28px rgba(78, 40, 15, 0.07);
+
+        transition:
+            transform 0.35s ease,
+            box-shadow 0.35s ease,
+            border-color 0.35s ease;
+    }
+
+    .favorite-card:hover {
+        transform: translateY(-9px);
+        border-color: #ffd5b5;
+
+        box-shadow:
+            0 18px 45px rgba(78, 40, 15, 0.13);
+    }
+
+    /* =====================================================
+       IMAGE
+       ===================================================== */
+
+    .favorite-image-wrapper {
+        height: 235px;
+        position: relative;
+        overflow: hidden;
+        background: #fff3e8;
+    }
+
+    .favorite-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+    }
+
+    .favorite-card:hover .favorite-image {
+        transform: scale(1.06);
+    }
+
+    .favorite-image-wrapper::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 80px;
+
+        background: linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.25),
+            transparent
+        );
+
+        pointer-events: none;
+    }
+
+    .favorite-heart {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 3;
+
+        width: 42px;
+        height: 42px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: rgba(255, 255, 255, 0.93);
+        border-radius: 50%;
+
+        font-size: 19px;
+
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    }
+
+    .favorite-available {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        z-index: 3;
+
+        padding: 6px 11px;
+        border-radius: 50px;
+
+        background: rgba(22, 163, 74, 0.94);
+        color: white;
+
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.4px;
+    }
+
+    .favorite-unavailable {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        z-index: 3;
+
+        padding: 6px 11px;
+        border-radius: 50px;
+
+        background: rgba(75, 75, 75, 0.94);
+        color: white;
+
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .favorite-image-placeholder {
+        width: 100%;
+        height: 100%;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background:
+            radial-gradient(
+                circle at top right,
+                #ffe4cc,
+                transparent 45%
+            ),
+            #fff3e8;
+
+        font-size: 65px;
+    }
+
+    /* =====================================================
+       CARD BODY
+       ===================================================== */
+
+    .favorite-body {
+        padding: 22px;
+    }
+
+    .favorite-category {
+        display: inline-block;
+
+        color: #ea580c;
+        background: #fff1e5;
+
+        padding: 5px 10px;
+        border-radius: 50px;
+
+        font-size: 11px;
+        font-weight: 800;
+
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+
+        margin-bottom: 11px;
+    }
+
+    .favorite-name {
+        color: #24170f;
+        font-size: 22px;
+        font-weight: 850;
+        line-height: 1.25;
+        margin-bottom: 9px;
+    }
+
+    .favorite-chef {
+        color: #756b64;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .favorite-chef span {
+        color: #f97316;
+        font-weight: 700;
+    }
+
+    .favorite-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+
+        margin-bottom: 18px;
+    }
+
+    .favorite-price {
+        color: #ea580c;
+        font-size: 23px;
+        font-weight: 900;
+        margin: 0;
+    }
+
+    .favorite-price-label {
+        display: block;
+        color: #9a918a;
+        font-size: 11px;
+        font-weight: 600;
+        margin-bottom: 2px;
+    }
+
+    .favorite-actions {
+        display: flex;
+        align-items: stretch;
+        gap: 9px;
+    }
+
+    /* =====================================================
+       BUTTONS
+       ===================================================== */
+
+    .cart-btn {
+        flex: 1;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+
+        min-height: 43px;
+        padding: 10px 14px;
+
+        border: none;
+        border-radius: 11px;
+
+        background: linear-gradient(
+            135deg,
+            #fb923c,
+            #ea580c
+        );
+
+        color: white;
+        text-decoration: none;
+
+        font-size: 13px;
+        font-weight: 800;
+
+        box-shadow: 0 6px 15px rgba(234, 88, 12, 0.18);
+
+        transition: all 0.3s ease;
+    }
+
+    .cart-btn:hover {
+        color: white;
+        transform: translateY(-2px);
+
+        box-shadow:
+            0 9px 20px rgba(234, 88, 12, 0.28);
+    }
+
+    .cart-btn.disabled-btn {
+        background: #b5b0ac;
+        box-shadow: none;
+        cursor: not-allowed;
+    }
+
+    .cart-btn.disabled-btn:hover {
+        transform: none;
+    }
+
+    .remove-form {
+        margin: 0;
+    }
+
+    .remove-btn {
+        min-height: 43px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 10px 13px;
+
+        background: #fff4f4;
+        color: #dc2626;
+
+        border: 1px solid #fee2e2;
+        border-radius: 11px;
+
+        font-size: 13px;
+        font-weight: 800;
+
+        cursor: pointer;
+
+        transition: all 0.3s ease;
+    }
+
+    .remove-btn:hover {
+        background: #fee2e2;
+        border-color: #fecaca;
+        transform: translateY(-2px);
+    }
+
+    /* =====================================================
+       EMPTY STATE
+       ===================================================== */
+
+    .empty-favorites {
+        position: relative;
+        overflow: hidden;
+
+        max-width: 850px;
+        margin: 0 auto;
+
+        background: white;
+        border: 1px solid #f3e5d8;
+        border-radius: 28px;
+
+        padding: 75px 30px;
+
+        text-align: center;
+
+        box-shadow:
+            0 10px 35px rgba(78, 40, 15, 0.08);
+    }
+
+    .empty-favorites::before {
+        content: "";
+        position: absolute;
+
+        width: 220px;
+        height: 220px;
+
+        border-radius: 50%;
+
+        background: #fff4e9;
+
+        top: -120px;
+        right: -70px;
+    }
+
+    .empty-favorites::after {
+        content: "";
+        position: absolute;
+
+        width: 180px;
+        height: 180px;
+
+        border-radius: 50%;
+
+        background: #fff7f0;
+
+        bottom: -100px;
+        left: -70px;
+    }
+
+    .empty-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .empty-icon {
+        width: 95px;
+        height: 95px;
+
+        margin: 0 auto 22px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #fff0e3;
+        border-radius: 50%;
+
+        font-size: 45px;
+
+        box-shadow:
+            0 10px 25px rgba(234, 88, 12, 0.10);
+    }
+
+    .empty-favorites h3 {
+        color: #24170f;
+        font-size: 29px;
+        font-weight: 900;
+        margin-bottom: 10px;
+    }
+
+    .empty-favorites p {
+        max-width: 570px;
+        margin: 0 auto 28px;
+
+        color: #7b7068;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .discover-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        background: linear-gradient(
+            135deg,
+            #fb923c,
+            #ea580c
+        );
+
+        color: white;
+        text-decoration: none;
+
+        padding: 13px 23px;
+
+        border-radius: 12px;
+
+        font-weight: 800;
+        font-size: 14px;
+
+        box-shadow:
+            0 8px 20px rgba(234, 88, 12, 0.20);
+
+        transition: all 0.3s ease;
+    }
+
+    .discover-btn:hover {
+        color: white;
+        transform: translateY(-3px);
+
+        box-shadow:
+            0 12px 25px rgba(234, 88, 12, 0.28);
+    }
+
+    /* =====================================================
+       BOTTOM CTA
+       ===================================================== */
+
+    .favorites-cta {
+        margin-top: 65px;
+        padding: 42px 30px;
+
+        border-radius: 24px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #fff0e3,
+                #fff8f2
+            );
+
+        border: 1px solid #f8dfcc;
+
+        text-align: center;
+    }
+
+    .favorites-cta h3 {
+        color: #2b1a10;
+        font-size: 25px;
+        font-weight: 900;
+        margin-bottom: 8px;
+    }
+
+    .favorites-cta p {
+        color: #7b7068;
+        margin-bottom: 20px;
+    }
+
+    /* =====================================================
+       ANIMATION
+       ===================================================== */
+
+    @keyframes favoriteFadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .favorite-card {
+        animation: favoriteFadeUp 0.55s ease both;
+    }
+
+    .favorite-card:nth-child(2) {
+        animation-delay: 0.08s;
+    }
+
+    .favorite-card:nth-child(3) {
+        animation-delay: 0.16s;
+    }
+
+    .favorite-card:nth-child(4) {
+        animation-delay: 0.24s;
+    }
+
+    .favorite-card:nth-child(5) {
+        animation-delay: 0.32s;
+    }
+
+    .favorite-card:nth-child(6) {
+        animation-delay: 0.40s;
+    }
+
+    /* =====================================================
+       RESPONSIVE
+       ===================================================== */
+
+    @media (max-width: 991px) {
+
+        .favorites-hero {
+            min-height: 320px;
+        }
+
+        .favorites-hero-content h1 {
+            font-size: 42px;
+        }
+
+        .favorites-heading-row {
+            align-items: flex-start;
+        }
+
+        .favorite-image-wrapper {
+            height: 220px;
+        }
+    }
+
+    @media (max-width: 768px) {
+
+        .favorites-page {
+            padding-bottom: 60px;
+        }
+
+        .favorites-hero {
+            min-height: 285px;
+        }
+
+        .favorites-hero-content {
+            padding: 40px 18px;
+        }
+
+        .favorites-hero-content h1 {
+            font-size: 35px;
+        }
+
+        .favorites-hero-content p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .favorites-content {
+            padding-top: 40px;
+        }
+
+        .favorites-heading-row {
+            display: block;
+            margin-bottom: 25px;
+        }
+
+        .favorites-title {
+            font-size: 27px;
+        }
+
+        .favorites-count {
+            margin-top: 15px;
+        }
+
+        .favorite-image-wrapper {
+            height: 215px;
+        }
+
+        .favorite-body {
+            padding: 19px;
+        }
+
+        .favorite-name {
+            font-size: 20px;
+        }
+
+        .favorite-actions {
+            flex-direction: column;
+        }
+
+        .cart-btn,
+        .remove-btn {
+            width: 100%;
+        }
+
+        .remove-form {
+            width: 100%;
+        }
+
+        .empty-favorites {
+            padding: 55px 20px;
+            border-radius: 22px;
+        }
+
+        .empty-favorites h3 {
+            font-size: 25px;
+        }
+
+        .favorites-cta {
+            margin-top: 45px;
+            padding: 32px 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+
+        .favorites-hero-content h1 {
+            font-size: 30px;
+        }
+
+        .favorites-badge {
+            font-size: 11px;
+            padding: 7px 13px;
+        }
+
+        .favorites-title {
+            font-size: 24px;
+        }
+
+        .favorite-image-wrapper {
+            height: 200px;
+        }
+
+        .favorite-bottom {
+            align-items: flex-start;
+        }
+
+        .favorite-price {
+            font-size: 21px;
+        }
+
+        .empty-icon {
+            width: 82px;
+            height: 82px;
+            font-size: 38px;
+        }
+    }
+</style>
+
+
+<div class="favorites-page">
+
+    <!-- =================================================
+         HERO
+         ================================================= -->
+
+    <section class="favorites-hero">
+
+        <div class="favorites-hero-content">
+
+            <div class="favorites-badge">
+                ❤️ KitchenNest Favorites
+            </div>
+
+            <h1>
+                My Favorite Dishes
+            </h1>
+
+            <p>
+                Keep all the homemade dishes you love in one beautiful place.
+                Your next delicious meal is just a click away.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         CONTENT
+         ================================================= -->
+
+    <section class="favorites-content">
+
+        <div class="container">
+
+            {% if favorites %}
+
+                <!-- HEADING -->
+
+                <div class="favorites-heading-row">
+
+                    <div class="favorites-title-wrap">
+
+                        <div class="favorites-mini-label">
+                            Saved With Love
+                        </div>
+
+                        <h2 class="favorites-title">
+                            Your Saved Dishes ❤️
+                        </h2>
+
+                        <p class="favorites-subtitle">
+                            Revisit the homemade dishes you love.
+                        </p>
+
+                    </div>
+
+                    <div class="favorites-count">
+                        ❤️ {{ favorites|length }} Saved
+                    </div>
+
+                </div>
+
+
+                <!-- FAVORITES GRID -->
+
+                <div class="row g-4">
+
+                    {% for item in favorites %}
+
+                        <div class="col-xl-4 col-lg-4 col-md-6">
+
+                            <div class="favorite-card">
+
+                                <!-- IMAGE -->
+
+                                <div class="favorite-image-wrapper">
+
+                                    {% if item.dish.image %}
+
+                                        <img
+                                            src="{{ item.dish.image.url }}"
+                                            alt="{{ item.dish.name }}"
+                                            class="favorite-image"
+                                        >
+
+                                    {% else %}
+
+                                        <div class="favorite-image-placeholder">
+                                            🍲
+                                        </div>
+
+                                    {% endif %}
+
+
+                                    <div class="favorite-heart">
+                                        ❤️
+                                    </div>
+
+
+                                    {% if item.dish.availability %}
+
+                                        <div class="favorite-available">
+                                            ✓ Available
+                                        </div>
+
+                                    {% else %}
+
+                                        <div class="favorite-unavailable">
+                                            Currently Unavailable
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <!-- BODY -->
+
+                                <div class="favorite-body">
+
+                                    <div class="favorite-category">
+                                        {{ item.dish.category.name }}
+                                    </div>
+
+
+                                    <div class="favorite-name">
+                                        {{ item.dish.name }}
+                                    </div>
+
+
+                                    <div class="favorite-chef">
+                                        👨‍🍳
+                                        Homemade by
+                                        <span>
+                                            {{ item.dish.chef.name }}
+                                        </span>
+                                    </div>
+
+
+                                    <div class="favorite-bottom">
+
+                                        <div>
+
+                                            <span class="favorite-price-label">
+                                                Price
+                                            </span>
+
+                                            <div class="favorite-price">
+                                                ₹{{ item.dish.price }}
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- ACTIONS -->
+
+                                    <div class="favorite-actions">
+
+                                        {% if item.dish.availability %}
+
+                                            <a
+                                                href="{% url 'add_to_cart' item.dish.id %}"
+                                                class="cart-btn"
+                                            >
+                                                🛒 Add to Cart
+                                            </a>
+
+                                        {% else %}
+
+                                            <button
+                                                type="button"
+                                                class="cart-btn disabled-btn"
+                                                disabled
+                                            >
+                                                🚫 Unavailable
+                                            </button>
+
+                                        {% endif %}
+
+
+                                        <form
+                                            method="POST"
+                                            action="{% url 'toggle_favorite' item.dish.id %}"
+                                            class="remove-form"
+                                        >
+
+                                            {% csrf_token %}
+
+                                            <button
+                                                type="submit"
+                                                class="remove-btn"
+                                                title="Remove from favorites"
+                                            >
+                                                💔 Remove
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- BOTTOM CTA -->
+
+                <div class="favorites-cta">
+
+                    <h3>
+                        Looking for Something New? 🍽️
+                    </h3>
+
+                    <p>
+                        Discover more delicious homemade dishes from
+                        talented KitchenNest chefs.
+                    </p>
+
+                    <a
+                        href="{% url 'discover' %}"
+                        class="discover-btn"
+                    >
+                        🍴 Explore More Dishes
+                    </a>
+
+                </div>
+
+
+            {% else %}
+
+                <!-- =================================================
+                     EMPTY FAVORITES
+                     ================================================= -->
+
+                <div class="empty-favorites">
+
+                    <div class="empty-content">
+
+                        <div class="empty-icon">
+                            ❤️
+                        </div>
+
+                        <h3>
+                            No Favorites Yet
+                        </h3>
+
+                        <p>
+                            You haven't added any dishes to your favorites yet.
+                            Explore delicious homemade food, find something
+                            you love, and save it here for later.
+                        </p>
+
+                        <a
+                            href="{% url 'discover' %}"
+                            class="discover-btn"
+                        >
+                            🍽️ Explore Dishes
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,1062 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Edit Dish - KitchenNest{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =========================================================
+   MAIN PAGE
+========================================================= */
+
+.edit-dish-page {
+    min-height: 100vh;
+    padding-bottom: 90px;
+
+    background:
+        radial-gradient(
+            circle at 5% 10%,
+            rgba(255, 175, 105, 0.12),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 95% 60%,
+            rgba(241, 130, 70, 0.08),
+            transparent 25%
+        ),
+        #fffaf5;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.edit-dish-hero {
+    min-height: 360px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(25, 16, 11, 0.88),
+            rgba(25, 16, 11, 0.58)
+        ),
+        url('{% static "images/chefs-bg.png" %}');
+
+    background-size: cover;
+    background-position: center;
+}
+
+.edit-dish-hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    border-radius: 50%;
+
+    left: -100px;
+    bottom: -140px;
+}
+
+.edit-dish-hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 200px;
+    height: 200px;
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    border-radius: 50%;
+
+    right: -70px;
+    top: -90px;
+}
+
+.edit-dish-hero-content {
+    position: relative;
+    z-index: 2;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 60px 20px;
+}
+
+.hero-mini-label {
+    display: inline-block;
+
+    color: #ffb36b;
+
+    font-size: 12px;
+    font-weight: 900;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 15px;
+}
+
+.edit-dish-hero-content h1 {
+    font-size: clamp(40px, 6vw, 60px);
+
+    font-weight: 900;
+
+    margin: 0 0 14px;
+
+    text-shadow:
+        0 5px 25px rgba(0,0,0,0.35);
+}
+
+.edit-dish-hero-content h1 span {
+    color: #ff9b4a;
+}
+
+.edit-dish-hero-content p {
+    max-width: 650px;
+
+    margin: auto;
+
+    color: #f5eee9;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   FORM SECTION
+========================================================= */
+
+.form-section {
+    padding-top: 55px;
+}
+
+.form-card {
+    max-width: 900px;
+
+    margin: auto;
+
+    background: rgba(255,255,255,0.97);
+
+    border: 1px solid #f0ddd0;
+
+    border-radius: 26px;
+
+    padding: 40px;
+
+    box-shadow:
+        0 18px 50px rgba(72,39,20,0.09);
+}
+
+
+/* =========================================================
+   FORM HEADER
+========================================================= */
+
+.form-header {
+    display: flex;
+
+    align-items: center;
+    gap: 18px;
+
+    padding-bottom: 25px;
+
+    margin-bottom: 30px;
+
+    border-bottom: 1px solid #eee2da;
+}
+
+.form-header-icon {
+    width: 60px;
+    height: 60px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff0e3,
+            #ffe2ca
+        );
+
+    border-radius: 18px;
+
+    font-size: 28px;
+
+    box-shadow:
+        0 8px 20px rgba(233,111,45,0.10);
+}
+
+.form-title {
+    color: #352219;
+
+    font-size: 30px;
+
+    font-weight: 900;
+
+    margin: 0 0 5px;
+}
+
+.form-subtitle {
+    color: #806f65;
+
+    margin: 0;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   FORM LABEL
+========================================================= */
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-label {
+    display: block;
+
+    font-weight: 800;
+
+    color: #3b2b23;
+
+    font-size: 14px;
+
+    margin-bottom: 8px;
+}
+
+.label-icon {
+    margin-right: 5px;
+}
+
+
+/* =========================================================
+   FORM INPUTS
+========================================================= */
+
+.form-control,
+.form-select {
+    width: 100%;
+
+    border: 1px solid #e4d6cd;
+
+    border-radius: 12px;
+
+    padding: 13px 15px;
+
+    background: #fffdfb;
+
+    color: #352219;
+
+    font-size: 14px;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.form-control:hover,
+.form-select:hover {
+    border-color: #e6b99a;
+}
+
+.form-control:focus,
+.form-select:focus {
+    outline: none;
+
+    border-color: #e96f2d;
+
+    background: white;
+
+    box-shadow:
+        0 0 0 4px rgba(233,111,45,0.10);
+}
+
+textarea.form-control {
+    min-height: 135px;
+
+    resize: vertical;
+}
+
+
+/* =========================================================
+   CURRENT IMAGE
+========================================================= */
+
+.current-image-box {
+    background:
+        linear-gradient(
+            135deg,
+            #fff9f4,
+            #fff2e8
+        );
+
+    border: 1px solid #f0ddd0;
+
+    border-radius: 17px;
+
+    padding: 17px;
+
+    margin-bottom: 24px;
+}
+
+.current-image-title {
+    color: #49362c;
+
+    font-size: 13px;
+
+    font-weight: 900;
+
+    margin-bottom: 12px;
+}
+
+.current-image-wrapper {
+    position: relative;
+
+    width: 220px;
+    max-width: 100%;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 8px 22px rgba(0,0,0,0.12);
+}
+
+.current-image-wrapper img {
+    display: block;
+
+    width: 100%;
+    height: 145px;
+
+    object-fit: cover;
+
+    transition: transform 0.4s ease;
+}
+
+.current-image-wrapper:hover img {
+    transform: scale(1.06);
+}
+
+.current-image-overlay {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    padding: 25px 10px 10px;
+
+    color: white;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(0,0,0,0.65)
+        );
+}
+
+
+/* =========================================================
+   FILE INPUT
+========================================================= */
+
+input[type="file"] {
+    width: 100%;
+
+    border: 2px dashed #e8c8b2;
+
+    border-radius: 14px;
+
+    padding: 15px;
+
+    background: #fffaf6;
+
+    color: #6f5b50;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+input[type="file"]:hover {
+    border-color: #e96f2d;
+
+    background: #fff5ed;
+}
+
+
+/* =========================================================
+   AVAILABILITY
+========================================================= */
+
+.availability-box {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f2fff5,
+            #e9f9ed
+        );
+
+    border: 1px solid #ccebd4;
+
+    padding: 16px 18px;
+
+    border-radius: 15px;
+
+    margin-bottom: 28px;
+}
+
+.availability-box input {
+    width: 19px;
+    height: 19px;
+
+    accent-color: #16a34a;
+
+    cursor: pointer;
+}
+
+.availability-box label {
+    margin: 0;
+
+    color: #216436;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+.availability-note {
+    display: block;
+
+    color: #62806b;
+
+    font-size: 11px;
+
+    margin-top: 3px;
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.error-message {
+    color: #dc2626;
+
+    background: #fff1f1;
+
+    border-left: 3px solid #dc2626;
+
+    padding: 7px 10px;
+
+    border-radius: 5px;
+
+    font-size: 12px;
+
+    margin-top: 7px;
+}
+
+
+/* =========================================================
+   FORM BUTTONS
+========================================================= */
+
+.form-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    padding-top: 8px;
+
+    border-top: 1px solid #eee2da;
+}
+
+.submit-btn {
+    border: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f47b35,
+            #e45e1c
+        );
+
+    color: white;
+
+    padding: 13px 26px;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px rgba(233,111,45,0.22);
+
+    transition: 0.3s ease;
+}
+
+.submit-btn:hover {
+    color: white;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 25px rgba(233,111,45,0.30);
+}
+
+.cancel-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #f7f3f0;
+
+    color: #5d5049;
+
+    border: 1px solid #e8ddd6;
+
+    text-decoration: none;
+
+    padding: 12px 24px;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    transition: 0.25s ease;
+}
+
+.cancel-btn:hover {
+    background: #eee7e2;
+
+    color: #3f332d;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   BOTTOM TIP
+========================================================= */
+
+.edit-tip {
+    max-width: 900px;
+
+    margin: 18px auto 0;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #806f65;
+
+    font-size: 12px;
+
+    padding: 0 5px;
+}
+
+.edit-tip-icon {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff0e3;
+
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .edit-dish-hero {
+        min-height: 300px;
+    }
+
+    .edit-dish-hero-content {
+        padding: 50px 18px;
+    }
+
+    .edit-dish-hero-content h1 {
+        font-size: 39px;
+    }
+
+    .edit-dish-hero-content p {
+        font-size: 15px;
+    }
+
+    .form-section {
+        padding-top: 30px;
+    }
+
+    .form-card {
+        padding: 25px 18px;
+
+        border-radius: 20px;
+    }
+
+    .form-header {
+        align-items: flex-start;
+
+        gap: 13px;
+    }
+
+    .form-header-icon {
+        width: 50px;
+        height: 50px;
+
+        font-size: 23px;
+    }
+
+    .form-title {
+        font-size: 24px;
+    }
+
+    .current-image-wrapper {
+        width: 100%;
+    }
+
+    .current-image-wrapper img {
+        height: 190px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .submit-btn,
+    .cancel-btn {
+        width: 100%;
+
+        text-align: center;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .edit-dish-hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-mini-label {
+        font-size: 10px;
+
+        letter-spacing: 3px;
+    }
+
+    .form-card {
+        padding: 22px 15px;
+    }
+
+    .availability-box {
+        align-items: flex-start;
+    }
+}
+
+</style>
+
+
+<div class="edit-dish-page">
+
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section class="edit-dish-hero">
+
+        <div class="edit-dish-hero-content">
+
+            <div class="hero-mini-label">
+                KITCHENNEST • CHEF PANEL
+            </div>
+
+            <h1>
+                ✏️ Edit <span>Dish</span>
+            </h1>
+
+            <p>
+                Update your homemade dish details, image, price
+                and availability with ease.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         FORM SECTION
+    ====================================================== -->
+
+    <section class="form-section">
+
+        <div class="container">
+
+            <div class="form-card">
+
+
+                <!-- FORM HEADER -->
+
+                <div class="form-header">
+
+                    <div class="form-header-icon">
+                        🍲
+                    </div>
+
+                    <div>
+
+                        <h2 class="form-title">
+                            Edit {{ dish.name }}
+                        </h2>
+
+                        <p class="form-subtitle">
+                            Keep your dish information fresh and up to date.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FORM -->
+
+                <form
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
+
+                    {% csrf_token %}
+
+
+
+                    <!-- =================================================
+                         DISH NAME
+                    ================================================== -->
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            🍽️ Dish Name
+                        </label>
+
+                        {{ form.name }}
+
+                        {% if form.name.errors %}
+
+                            <div class="error-message">
+                                {{ form.name.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         DESCRIPTION
+                    ================================================== -->
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            📝 Description
+                        </label>
+
+                        {{ form.description }}
+
+                        {% if form.description.errors %}
+
+                            <div class="error-message">
+                                {{ form.description.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         PRICE + CATEGORY
+                    ================================================== -->
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label class="form-label">
+                                    💰 Price (₹)
+                                </label>
+
+                                {{ form.price }}
+
+                                {% if form.price.errors %}
+
+                                    <div class="error-message">
+                                        {{ form.price.errors }}
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label class="form-label">
+                                    🏷️ Category
+                                </label>
+
+                                {{ form.category }}
+
+                                {% if form.category.errors %}
+
+                                    <div class="error-message">
+                                        {{ form.category.errors }}
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         CHEF
+                    ================================================== -->
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            👨‍🍳 Chef
+                        </label>
+
+                        {{ form.chef }}
+
+                        {% if form.chef.errors %}
+
+                            <div class="error-message">
+                                {{ form.chef.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         CURRENT IMAGE
+                    ================================================== -->
+
+                    {% if dish.image %}
+
+                        <div class="current-image-box">
+
+                            <div class="current-image-title">
+                                🖼️ Current Dish Image
+                            </div>
+
+                            <div class="current-image-wrapper">
+
+                                <img
+                                    src="{{ dish.image.url }}"
+                                    alt="{{ dish.name }}"
+                                >
+
+                                <div class="current-image-overlay">
+                                    Current image
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    <!-- =================================================
+                         NEW IMAGE
+                    ================================================== -->
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            📸 Change Dish Image
+                        </label>
+
+                        {{ form.image }}
+
+                        {% if form.image.errors %}
+
+                            <div class="error-message">
+                                {{ form.image.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         AVAILABILITY
+                    ================================================== -->
+
+                    <div class="availability-box">
+
+                        <div>
+
+                            {{ form.availability }}
+
+                        </div>
+
+                        <div>
+
+                            <label for="{{ form.availability.id_for_label }}">
+                                ✅ Dish is currently available
+                            </label>
+
+                            <span class="availability-note">
+                                Customers can order this dish when enabled.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         BUTTONS
+                    ================================================== -->
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="submit-btn"
+                        >
+                            💾 Save Changes
+                        </button>
+
+                        <a
+                            href="{% url 'chef_dashboard' %}"
+                            class="cancel-btn"
+                        >
+                            ↩️ Cancel
+                        </a>
+
+                    </div>
+
+
+                </form>
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 TIP
+            ====================================================== -->
+
+            <div class="edit-tip">
+
+                <div class="edit-tip-icon">
+                    💡
+                </div>
+
+                <span>
+                    Tip: Use a clear food image and keep the description
+                    short and attractive for better customer engagement.
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

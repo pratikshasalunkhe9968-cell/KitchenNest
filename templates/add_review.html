@@ -1,0 +1,357 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Review | KitchenNest</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff8ef;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #ffffff;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            text-decoration: none;
+            font-size: 28px;
+            font-weight: bold;
+            color: #e86f2d;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #e86f2d;
+        }
+
+        .page-section {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        .review-card {
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.10);
+        }
+
+        .review-card h1 {
+            text-align: center;
+            color: #e86f2d;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .review-card .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .dish-name {
+            background: #fff3e6;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .dish-name strong {
+            color: #e86f2d;
+            font-size: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .form-control,
+        .form-select {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            background: #fff;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #e86f2d;
+            box-shadow: 0 0 0 3px rgba(232, 111, 45, 0.12);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .errorlist {
+            list-style: none;
+            color: #d62828;
+            margin: 6px 0;
+            padding: 0;
+            font-size: 14px;
+        }
+
+        .non-field-errors {
+            background: #ffe5e5;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-submit {
+            background: #e86f2d;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background: #d85f20;
+        }
+
+        .btn-cancel {
+            background: #eeeeee;
+            color: #444;
+        }
+
+        .btn-cancel:hover {
+            background: #dddddd;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+
+            .review-card {
+                padding: 25px 20px;
+            }
+
+            .review-card h1 {
+                font-size: 27px;
+            }
+
+            .button-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <a href="{% url 'home' %}" class="logo">
+            KitchenNest
+        </a>
+
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'discover' %}">Discover</a>
+            <a href="{% url 'orders' %}">Orders</a>
+        </div>
+
+    </nav>
+
+
+    <!-- REVIEW SECTION -->
+    <section class="page-section">
+
+        <div class="review-card">
+
+            <h1>⭐ Add Your Review</h1>
+
+            <p class="subtitle">
+                Share your experience with this homemade dish.
+            </p>
+
+
+            <!-- DISH NAME -->
+            <div class="dish-name">
+
+                <span>Reviewing:</span>
+
+                <br>
+
+                <strong>
+                    {{ dish.name }}
+                </strong>
+
+            </div>
+
+
+            <!-- FORM -->
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- FORM ERRORS -->
+                {% if form.non_field_errors %}
+
+                    <div class="non-field-errors">
+
+                        {{ form.non_field_errors }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- RATING -->
+                <div class="form-group">
+
+                    <label for="{{ form.rating.id_for_label }}">
+                        {{ form.rating.label }}
+                    </label>
+
+                    {{ form.rating }}
+
+                    {% if form.rating.errors %}
+
+                        {{ form.rating.errors }}
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- COMMENT -->
+                <div class="form-group">
+
+                    <label for="{{ form.comment.id_for_label }}">
+                        {{ form.comment.label }}
+                    </label>
+
+                    {{ form.comment }}
+
+                    {% if form.comment.errors %}
+
+                        {{ form.comment.errors }}
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- BUTTONS -->
+                <div class="button-row">
+
+                    <a
+                        href="{% url 'discover' %}"
+                        class="btn btn-cancel"
+                    >
+                        Cancel
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn btn-submit"
+                    >
+                        Submit Review
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        © 2026 KitchenNest. Homemade with ❤️
+
+    </footer>
+
+</body>
+</html>

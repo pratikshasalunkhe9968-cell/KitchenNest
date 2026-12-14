@@ -1,0 +1,1681 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - KitchenNest{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =========================================================
+   ABOUT PAGE
+========================================================= */
+
+.about-page {
+    overflow: hidden;
+    background: #fffaf5;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.about-hero {
+    min-height: 590px;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background-image:
+        url('{% static "images/about-bg.png" %}');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+.about-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(15, 12, 9, 0.88),
+            rgba(35, 22, 12, 0.68)
+        );
+}
+
+.about-hero-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 850px;
+    padding: 40px 20px;
+
+    color: white;
+}
+
+
+/* Hero badge */
+
+.about-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 18px;
+
+    margin-bottom: 22px;
+
+    border-radius: 50px;
+
+    color: #fdba74;
+
+    background: rgba(249, 115, 22, 0.13);
+
+    border: 1px solid rgba(249, 115, 22, 0.45);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    backdrop-filter: blur(10px);
+}
+
+.about-badge span {
+    font-size: 18px;
+}
+
+
+/* Hero heading */
+
+.about-hero h1 {
+    margin-bottom: 22px;
+
+    color: white;
+
+    font-size: clamp(45px, 7vw, 72px);
+
+    font-weight: 900;
+
+    line-height: 1.08;
+
+    letter-spacing: -1.5px;
+
+    text-shadow:
+        0 5px 25px rgba(0,0,0,0.4);
+}
+
+.about-hero h1 span {
+    color: #fb923c;
+}
+
+
+/* Hero paragraph */
+
+.about-hero-content > p {
+    max-width: 720px;
+
+    margin: 0 auto;
+
+    color: rgba(255,255,255,0.88);
+
+    font-size: 18px;
+
+    line-height: 1.8;
+}
+
+
+/* Hero features */
+
+.about-hero-features {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 35px;
+}
+
+.about-hero-feature {
+    padding: 10px 16px;
+
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.09);
+
+    border: 1px solid rgba(255,255,255,0.16);
+
+    color: white;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    backdrop-filter: blur(10px);
+
+    transition: all 0.3s ease;
+}
+
+.about-hero-feature:hover {
+    transform: translateY(-4px);
+
+    background: rgba(249,115,22,0.20);
+
+    border-color: rgba(249,115,22,0.45);
+}
+
+
+/* Decorative circles */
+
+.about-hero-circle {
+    position: absolute;
+
+    border-radius: 50%;
+
+    background: rgba(249,115,22,0.10);
+
+    pointer-events: none;
+}
+
+.circle-one {
+    width: 220px;
+    height: 220px;
+
+    top: -100px;
+    left: -80px;
+}
+
+.circle-two {
+    width: 280px;
+    height: 280px;
+
+    right: -120px;
+    bottom: -120px;
+}
+
+
+/* =========================================================
+   COMMON SECTION
+========================================================= */
+
+.about-section {
+    padding: 90px 0;
+}
+
+.about-section-label {
+    display: inline-flex;
+
+    align-items: center;
+    gap: 9px;
+
+    color: #f97316;
+
+    font-size: 12px;
+
+    font-weight: 900;
+
+    letter-spacing: 2.5px;
+
+    text-transform: uppercase;
+}
+
+.about-section-label::before {
+    content: "";
+
+    width: 25px;
+    height: 2px;
+
+    background: #f97316;
+
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   STORY
+========================================================= */
+
+.story-section {
+    background: #fffaf5;
+
+    padding: 95px 0;
+}
+
+.story-image-wrapper {
+    position: relative;
+
+    padding: 12px;
+}
+
+.story-image {
+    width: 100%;
+
+    min-height: 470px;
+
+    border-radius: 28px;
+
+    background-image:
+        linear-gradient(
+            rgba(0,0,0,0.08),
+            rgba(0,0,0,0.08)
+        ),
+        url('{% static "images/about-bg.png" %}');
+
+    background-size: cover;
+    background-position: center;
+
+    box-shadow:
+        0 20px 50px rgba(50,35,20,0.14);
+}
+
+
+/* Image floating badge */
+
+.story-badge {
+    position: absolute;
+
+    right: -5px;
+    bottom: 35px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 14px 18px;
+
+    background: white;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,0.14);
+}
+
+.story-badge-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #fff1e6;
+
+    font-size: 21px;
+}
+
+.story-badge strong {
+    display: block;
+
+    color: #292524;
+
+    font-size: 12px;
+}
+
+.story-badge small {
+    color: #9ca3af;
+
+    font-size: 10px;
+}
+
+
+/* Story content */
+
+.story-content {
+    padding: 20px 10px 20px 25px;
+}
+
+.story-content h2 {
+    margin: 14px 0 20px;
+
+    color: #172a24;
+
+    font-size: clamp(34px, 5vw, 46px);
+
+    font-weight: 900;
+
+    line-height: 1.15;
+}
+
+.story-content h2 span {
+    color: #f97316;
+}
+
+.story-content p {
+    color: #6b7280;
+
+    font-size: 16px;
+
+    line-height: 1.85;
+
+    margin-bottom: 15px;
+}
+
+
+/* Story highlights */
+
+.story-highlights {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+.story-highlight {
+    padding: 9px 13px;
+
+    border-radius: 10px;
+
+    background: white;
+
+    border: 1px solid #f2e5d8;
+
+    color: #57534e;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   WHY KITCHENNEST
+========================================================= */
+
+.why-section {
+    padding: 95px 0;
+
+    background: white;
+}
+
+.section-heading {
+    max-width: 720px;
+
+    margin: 0 auto 55px;
+
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin: 13px 0;
+
+    color: #172a24;
+
+    font-size: clamp(34px, 5vw, 46px);
+
+    font-weight: 900;
+
+    line-height: 1.15;
+}
+
+.section-heading h2 span {
+    color: #f97316;
+}
+
+.section-heading p {
+    color: #6b7280;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+
+/* Feature cards */
+
+.about-card {
+    height: 100%;
+
+    padding: 35px 27px;
+
+    background: #fffaf5;
+
+    border: 1px solid #f3e7db;
+
+    border-radius: 22px;
+
+    text-align: center;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-9px);
+
+    border-color: #fed7aa;
+
+    box-shadow:
+        0 18px 40px rgba(40,30,20,0.10);
+}
+
+.about-icon {
+    width: 78px;
+    height: 78px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 21px;
+
+    background: #fff0df;
+
+    font-size: 36px;
+
+    transition:
+        transform 0.3s ease;
+}
+
+.about-card:hover .about-icon {
+    transform: scale(1.08) rotate(3deg);
+}
+
+.about-card h4 {
+    color: #292524;
+
+    font-size: 20px;
+
+    font-weight: 800;
+
+    margin-bottom: 11px;
+}
+
+.about-card p {
+    color: #6b7280;
+
+    line-height: 1.7;
+
+    font-size: 14px;
+
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   HOW IT WORKS
+========================================================= */
+
+.steps-section {
+    padding: 95px 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff7ed,
+            #fffaf5
+        );
+}
+
+.steps-wrapper {
+    position: relative;
+}
+
+
+/* Connecting line */
+
+.steps-line {
+    position: absolute;
+
+    top: 54px;
+
+    left: 12%;
+
+    right: 12%;
+
+    height: 2px;
+
+    background:
+        repeating-linear-gradient(
+            to right,
+            #fdba74 0,
+            #fdba74 8px,
+            transparent 8px,
+            transparent 16px
+        );
+
+    z-index: 0;
+}
+
+.step-card {
+    position: relative;
+    z-index: 1;
+
+    text-align: center;
+
+    padding: 20px 15px;
+}
+
+.step-number {
+    width: 62px;
+    height: 62px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f97316,
+            #ea580c
+        );
+
+    color: white;
+
+    font-size: 20px;
+
+    font-weight: 900;
+
+    border: 6px solid #fff7ed;
+
+    box-shadow:
+        0 8px 20px rgba(249,115,22,0.25);
+}
+
+.step-card h5 {
+    color: #292524;
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+    margin-bottom: 9px;
+}
+
+.step-card p {
+    color: #6b7280;
+
+    font-size: 14px;
+
+    line-height: 1.65;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   MISSION
+========================================================= */
+
+.mission-section {
+    position: relative;
+
+    padding: 100px 20px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #21170f,
+            #29201a
+        );
+
+    color: white;
+
+    text-align: center;
+}
+
+.mission-section::before {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background: rgba(249,115,22,0.09);
+
+    top: -160px;
+    left: -100px;
+}
+
+.mission-section::after {
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+
+    background: rgba(249,115,22,0.07);
+
+    right: -160px;
+    bottom: -180px;
+}
+
+.mission-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 820px;
+
+    margin: auto;
+}
+
+.mission-label {
+    color: #fdba74;
+
+    font-size: 12px;
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+}
+
+.mission-section h2 {
+    margin: 15px 0 20px;
+
+    color: white;
+
+    font-size: clamp(34px, 5vw, 48px);
+
+    font-weight: 900;
+}
+
+.mission-section h2 span {
+    color: #fb923c;
+}
+
+.mission-section p {
+    max-width: 750px;
+
+    margin: auto;
+
+    color: rgba(255,255,255,0.72);
+
+    font-size: 17px;
+
+    line-height: 1.85;
+}
+
+
+/* Mission mini points */
+
+.mission-points {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 30px;
+}
+
+.mission-point {
+    padding: 9px 15px;
+
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.07);
+
+    border: 1px solid rgba(255,255,255,0.10);
+
+    color: #f5f5f4;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   TEAM
+========================================================= */
+
+.team-section {
+    padding: 95px 0;
+
+    background: #fffaf5;
+}
+
+.team-card {
+    max-width: 650px;
+
+    margin: auto;
+
+    padding: 45px 35px;
+
+    background: white;
+
+    border: 1px solid #f1e5d9;
+
+    border-radius: 26px;
+
+    text-align: center;
+
+    box-shadow:
+        0 15px 40px rgba(40,30,20,0.08);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 22px 50px rgba(40,30,20,0.12);
+}
+
+.team-icon {
+    width: 95px;
+    height: 95px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #fff0df;
+
+    font-size: 44px;
+}
+
+.team-card h3 {
+    color: #172a24;
+
+    font-size: 25px;
+
+    font-weight: 900;
+
+    margin-bottom: 12px;
+}
+
+.team-card p {
+    color: #6b7280;
+
+    line-height: 1.8;
+
+    font-size: 15px;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.about-cta {
+    padding: 0 0 90px;
+
+    background: #fffaf5;
+}
+
+.about-cta-box {
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 65px 25px;
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff1e6,
+            #ffffff
+        );
+
+    border: 1px solid #f2e1d3;
+
+    text-align: center;
+
+    box-shadow:
+        0 15px 40px rgba(40,30,20,0.08);
+}
+
+.about-cta-box::before {
+    content: "";
+
+    position: absolute;
+
+    width: 190px;
+    height: 190px;
+
+    border-radius: 50%;
+
+    background: rgba(249,115,22,0.08);
+
+    top: -90px;
+    left: -70px;
+}
+
+.about-cta-box::after {
+    content: "";
+
+    position: absolute;
+
+    width: 170px;
+    height: 170px;
+
+    border-radius: 50%;
+
+    background: rgba(249,115,22,0.07);
+
+    right: -70px;
+    bottom: -80px;
+}
+
+.cta-content {
+    position: relative;
+    z-index: 2;
+}
+
+.cta-icon {
+    width: 72px;
+    height: 72px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+
+    background: white;
+
+    font-size: 34px;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.08);
+}
+
+.about-cta h2 {
+    color: #172a24;
+
+    font-size: clamp(30px, 5vw, 42px);
+
+    font-weight: 900;
+
+    margin-bottom: 12px;
+}
+
+.about-cta h2 span {
+    color: #f97316;
+}
+
+.about-cta p {
+    max-width: 650px;
+
+    margin: 0 auto 25px;
+
+    color: #6b7280;
+
+    line-height: 1.75;
+
+    font-size: 15px;
+}
+
+.about-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 13px 24px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f97316,
+            #ea580c
+        );
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    box-shadow:
+        0 8px 22px rgba(249,115,22,0.25);
+
+    transition:
+        all 0.25s ease;
+}
+
+.about-btn:hover {
+    color: white;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 30px rgba(249,115,22,0.35);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .about-hero {
+        min-height: 540px;
+
+        background-position: center;
+    }
+
+    .about-hero-content {
+        padding: 30px 15px;
+    }
+
+    .about-hero h1 {
+        font-size: 40px;
+
+        letter-spacing: -0.7px;
+    }
+
+    .about-hero-content > p {
+        font-size: 15px;
+
+        line-height: 1.7;
+    }
+
+    .about-hero-features {
+        flex-direction: column;
+
+        max-width: 280px;
+
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .about-hero-feature {
+        width: 100%;
+    }
+
+    .about-section,
+    .story-section,
+    .why-section,
+    .steps-section,
+    .team-section {
+        padding: 65px 0;
+    }
+
+    .story-image {
+        min-height: 350px;
+    }
+
+    .story-content {
+        padding: 10px 5px;
+    }
+
+    .story-content h2 {
+        font-size: 34px;
+    }
+
+    .story-badge {
+        right: 10px;
+
+        bottom: 25px;
+    }
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+        font-size: 33px;
+    }
+
+    .steps-line {
+        display: none;
+    }
+
+    .step-card {
+        padding: 15px 10px;
+    }
+
+    .mission-section {
+        padding: 75px 20px;
+    }
+
+    .mission-section h2 {
+        font-size: 34px;
+    }
+
+    .mission-section p {
+        font-size: 15px;
+    }
+
+    .team-card {
+        padding: 35px 22px;
+    }
+
+    .about-cta {
+        padding-bottom: 65px;
+    }
+
+    .about-cta-box {
+        padding: 50px 20px;
+    }
+
+    .about-cta h2 {
+        font-size: 30px;
+    }
+
+}
+
+
+@media (max-width: 380px) {
+
+    .about-hero h1 {
+        font-size: 34px;
+    }
+
+    .about-badge {
+        font-size: 10px;
+
+        letter-spacing: 2px;
+    }
+
+    .story-image {
+        min-height: 300px;
+    }
+
+}
+
+</style>
+
+
+<div class="about-page">
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="about-hero">
+
+    <div class="about-hero-circle circle-one"></div>
+    <div class="about-hero-circle circle-two"></div>
+
+    <div class="about-hero-content">
+
+        <div class="about-badge">
+            <span>🏠</span>
+            WELCOME TO KITCHENNEST
+        </div>
+
+        <h1>
+            Homemade Food.
+            <br>
+            Made With <span>Love.</span> ❤️
+        </h1>
+
+        <p>
+            Connecting food lovers with talented home chefs
+            who create delicious meals from their kitchens
+            using fresh ingredients and authentic recipes.
+        </p>
+
+        <div class="about-hero-features">
+
+            <div class="about-hero-feature">
+                🏠 Homemade
+            </div>
+
+            <div class="about-hero-feature">
+                🥕 Fresh Ingredients
+            </div>
+
+            <div class="about-hero-feature">
+                👩‍🍳 Home Chefs
+            </div>
+
+            <div class="about-hero-feature">
+                ❤️ Made With Love
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     OUR STORY
+========================================================= -->
+
+<section class="story-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <div class="story-image-wrapper">
+
+                    <div class="story-image"></div>
+
+                    <div class="story-badge">
+
+                        <div class="story-badge-icon">
+                            ❤️
+                        </div>
+
+                        <div>
+                            <strong>
+                                Made With Love
+                            </strong>
+
+                            <small>
+                                Just like home cooking
+                            </small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <div class="story-content">
+
+                    <div class="about-section-label">
+                        Our Story
+                    </div>
+
+                    <h2>
+                        Food That Feels
+                        <span>Like Home</span>
+                    </h2>
+
+                    <p>
+                        KitchenNest is a homemade food marketplace
+                        that connects food lovers with talented
+                        home chefs.
+                    </p>
+
+                    <p>
+                        We believe some of the best meals are prepared
+                        in home kitchens using fresh ingredients,
+                        traditional recipes and plenty of care.
+                    </p>
+
+                    <p>
+                        Our goal is to make it simple for customers
+                        to discover, order and enjoy delicious
+                        homemade food.
+                    </p>
+
+
+                    <div class="story-highlights">
+
+                        <div class="story-highlight">
+                            🏠 Home Cooked
+                        </div>
+
+                        <div class="story-highlight">
+                            🌿 Fresh
+                        </div>
+
+                        <div class="story-highlight">
+                            ❤️ Authentic
+                        </div>
+
+                        <div class="story-highlight">
+                            🍽️ Delicious
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     WHY KITCHENNEST
+========================================================= -->
+
+<section class="why-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="about-section-label">
+                Why KitchenNest?
+            </div>
+
+            <h2>
+                More Than Just
+                <span>Food</span>
+            </h2>
+
+            <p>
+                We bring together food lovers and passionate
+                home chefs on one simple platform.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- CARD 1 -->
+
+            <div class="col-md-4">
+
+                <div class="about-card">
+
+                    <div class="about-icon">
+                        🏠
+                    </div>
+
+                    <h4>
+                        Homemade & Authentic
+                    </h4>
+
+                    <p>
+                        Enjoy delicious meals prepared in home
+                        kitchens using authentic recipes and
+                        traditional flavours.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD 2 -->
+
+            <div class="col-md-4">
+
+                <div class="about-card">
+
+                    <div class="about-icon">
+                        👩‍🍳
+                    </div>
+
+                    <h4>
+                        Local Home Chefs
+                    </h4>
+
+                    <p>
+                        Discover talented chefs and support
+                        passionate people from your local
+                        community.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD 3 -->
+
+            <div class="col-md-4">
+
+                <div class="about-card">
+
+                    <div class="about-icon">
+                        ❤️
+                    </div>
+
+                    <h4>
+                        Made With Love
+                    </h4>
+
+                    <p>
+                        Every meal is prepared with care,
+                        freshness and the warmth of
+                        home cooking.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     HOW IT WORKS
+========================================================= -->
+
+<section class="steps-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="about-section-label">
+                Simple Process
+            </div>
+
+            <h2>
+                How It <span>Works</span>
+            </h2>
+
+            <p>
+                From discovering a dish to enjoying it at home.
+            </p>
+
+        </div>
+
+
+        <div class="steps-wrapper">
+
+            <div class="steps-line"></div>
+
+            <div class="row g-4">
+
+                <!-- STEP 1 -->
+
+                <div class="col-md-3">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            1
+                        </div>
+
+                        <h5>
+                            Discover
+                        </h5>
+
+                        <p>
+                            Explore delicious dishes from
+                            talented home chefs.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STEP 2 -->
+
+                <div class="col-md-3">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            2
+                        </div>
+
+                        <h5>
+                            Choose
+                        </h5>
+
+                        <p>
+                            Select your favourite homemade
+                            meal.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STEP 3 -->
+
+                <div class="col-md-3">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            3
+                        </div>
+
+                        <h5>
+                            Order
+                        </h5>
+
+                        <p>
+                            Add the dish to your cart and
+                            place your order.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STEP 4 -->
+
+                <div class="col-md-3">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            4
+                        </div>
+
+                        <h5>
+                            Enjoy
+                        </h5>
+
+                        <p>
+                            Enjoy fresh and tasty homemade
+                            food.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     MISSION
+========================================================= -->
+
+<section class="mission-section">
+
+    <div class="mission-content">
+
+        <div class="mission-label">
+            OUR MISSION
+        </div>
+
+        <h2>
+            Bringing the Taste of
+            <span>Home</span> Closer
+        </h2>
+
+        <p>
+            Our mission is to create a trusted marketplace where
+            talented home chefs can share their food and customers
+            can discover delicious homemade meals with ease.
+        </p>
+
+
+        <div class="mission-points">
+
+            <div class="mission-point">
+                ❤️ Passion
+            </div>
+
+            <div class="mission-point">
+                🌿 Freshness
+            </div>
+
+            <div class="mission-point">
+                🏠 Homestyle
+            </div>
+
+            <div class="mission-point">
+                🤝 Community
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     TEAM
+========================================================= -->
+
+<section class="team-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="about-section-label">
+                Our Team
+            </div>
+
+            <h2>
+                Meet the
+                <span>KitchenNest Team</span>
+            </h2>
+
+            <p>
+                The people behind the platform making homemade
+                food easier to discover.
+            </p>
+
+        </div>
+
+
+        <div class="team-card">
+
+            <div class="team-icon">
+                👩‍💻
+            </div>
+
+            <h3>
+                KitchenNest Team
+            </h3>
+
+            <p>
+                We are passionate about creating a simple,
+                user-friendly and trusted platform that brings
+                food lovers and home chefs together.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CTA
+========================================================= -->
+
+<section class="about-cta">
+
+    <div class="container">
+
+        <div class="about-cta-box">
+
+            <div class="cta-content">
+
+                <div class="cta-icon">
+                    🍳
+                </div>
+
+                <h2>
+                    Ready to Discover
+                    <span>Homemade Goodness?</span>
+                </h2>
+
+                <p>
+                    Explore delicious dishes prepared by talented
+                    home chefs and discover food that feels like home.
+                </p>
+
+                <a
+                    href="{% url 'discover' %}"
+                    class="about-btn"
+                >
+                    🍽️
+                    Explore Dishes
+                    →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</div>
+
+{% endblock %}

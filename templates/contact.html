@@ -1,0 +1,1421 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - KitchenNest{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =========================================================
+   CONTACT PAGE
+========================================================= */
+
+.contact-page {
+    background: #fffaf5;
+    color: #222;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.contact-hero {
+    min-height: 460px;
+
+    background-image:
+        linear-gradient(
+            135deg,
+            rgba(20, 15, 10, 0.78),
+            rgba(60, 30, 10, 0.42)
+        ),
+        url('{% static "images/contact-bg.png" %}');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: white;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-hero::before {
+    content: "";
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+
+    top: -100px;
+    left: -100px;
+}
+
+.contact-hero::after {
+    content: "";
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+
+    right: -150px;
+    bottom: -180px;
+}
+
+.contact-hero-content {
+    max-width: 800px;
+    padding: 30px;
+
+    position: relative;
+    z-index: 2;
+
+    animation: contactFadeUp 0.8s ease;
+}
+
+.contact-hero-label {
+    display: inline-block;
+
+    color: #fed7aa;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+
+    background: rgba(249, 115, 22, 0.16);
+    border: 1px solid rgba(254, 215, 170, 0.35);
+
+    padding: 9px 17px;
+    border-radius: 30px;
+
+    margin-bottom: 20px;
+}
+
+.contact-hero h1 {
+    font-size: 60px;
+    line-height: 1.1;
+
+    font-weight: 900;
+
+    margin: 0 0 20px;
+
+    letter-spacing: -1px;
+}
+
+.contact-hero h1 span {
+    color: #fb923c;
+}
+
+.contact-hero p {
+    max-width: 680px;
+    margin: auto;
+
+    font-size: 18px;
+    line-height: 1.8;
+
+    color: #f5f5f5;
+}
+
+
+/* =========================================================
+   MAIN SECTION
+========================================================= */
+
+.contact-main {
+    padding: 90px 0;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(249,115,22,0.08),
+            transparent 30%
+        ),
+        #fffaf5;
+}
+
+
+/* =========================================================
+   FORM CARD
+========================================================= */
+
+.contact-form-card {
+    background: #ffffff;
+
+    border-radius: 28px;
+
+    padding: 42px;
+
+    border: 1px solid #f4dfcc;
+
+    box-shadow:
+        0 20px 60px rgba(70, 40, 15, 0.09);
+
+    position: relative;
+    overflow: hidden;
+
+    transition: all 0.3s ease;
+}
+
+.contact-form-card:hover {
+    box-shadow:
+        0 25px 70px rgba(70, 40, 15, 0.13);
+}
+
+.contact-form-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    background: #fff4e8;
+
+    border-radius: 50%;
+
+    top: -80px;
+    right: -70px;
+}
+
+
+/* =========================================================
+   FORM HEADER
+========================================================= */
+
+.contact-form-header {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    margin-bottom: 30px;
+
+    position: relative;
+    z-index: 2;
+}
+
+.contact-form-icon {
+    width: 62px;
+    height: 62px;
+
+    background: linear-gradient(
+        135deg,
+        #fff0df,
+        #ffe3c4
+    );
+
+    border-radius: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+
+    box-shadow:
+        0 8px 20px rgba(249,115,22,0.12);
+
+    flex-shrink: 0;
+}
+
+.contact-form-header h2 {
+    margin: 0;
+
+    color: #222;
+
+    font-size: 28px;
+    font-weight: 850;
+}
+
+.contact-form-header p {
+    margin: 5px 0 0;
+
+    color: #777;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   FORM FIELDS
+========================================================= */
+
+.contact-form-card .form-label {
+    display: block;
+
+    color: #333;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+.contact-form-card .form-control {
+    width: 100%;
+
+    min-height: 52px;
+
+    border: 1px solid #e7e0d9;
+
+    border-radius: 13px;
+
+    padding: 13px 15px;
+
+    background: #fff;
+
+    color: #333;
+
+    font-size: 15px;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.contact-form-card .form-control:hover {
+    border-color: #f5b47d;
+}
+
+.contact-form-card .form-control:focus {
+    border-color: #f97316;
+
+    background: #fff;
+
+    box-shadow:
+        0 0 0 4px rgba(249,115,22,0.10);
+
+    outline: none;
+}
+
+.contact-form-card textarea.form-control {
+    min-height: 150px;
+
+    resize: vertical;
+}
+
+.contact-form-card .errorlist {
+    list-style: none;
+
+    padding: 0;
+    margin: 7px 0 0;
+
+    color: #dc2626;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   SEND BUTTON
+========================================================= */
+
+.contact-send-btn {
+    width: 100%;
+
+    min-height: 54px;
+
+    border: none;
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f97316,
+            #ea580c
+        );
+
+    color: #fff;
+
+    font-size: 16px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 25px rgba(249,115,22,0.22);
+
+    transition: all 0.3s ease;
+}
+
+.contact-send-btn:hover {
+    transform: translateY(-3px);
+
+    background:
+        linear-gradient(
+            135deg,
+            #ea580c,
+            #c2410c
+        );
+
+    box-shadow:
+        0 15px 32px rgba(249,115,22,0.30);
+}
+
+.contact-send-btn:active {
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   SUPPORT SECTION
+========================================================= */
+
+.support-section {
+    height: 100%;
+
+    padding-top: 8px;
+}
+
+.support-label {
+    display: inline-block;
+
+    color: #f97316;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    letter-spacing: 1.8px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 8px;
+}
+
+.support-section h2 {
+    color: #222;
+
+    font-size: 42px;
+    line-height: 1.15;
+
+    font-weight: 900;
+
+    margin: 8px 0 16px;
+}
+
+.support-description {
+    color: #707070;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   SUPPORT CARDS
+========================================================= */
+
+.support-card {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    background: #fff;
+
+    padding: 18px 20px;
+
+    margin-bottom: 14px;
+
+    border-radius: 18px;
+
+    border: 1px solid #f3dfcf;
+
+    box-shadow:
+        0 8px 25px rgba(60,35,15,0.05);
+
+    transition: all 0.3s ease;
+}
+
+.support-card:hover {
+    transform: translateX(7px);
+
+    border-color: #f6b47c;
+
+    box-shadow:
+        0 15px 32px rgba(60,35,15,0.09);
+}
+
+.support-icon {
+    width: 52px;
+    height: 52px;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff1df,
+            #ffe5c9
+        );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 23px;
+
+    flex-shrink: 0;
+}
+
+.support-card h6 {
+    margin: 0 0 5px;
+
+    color: #222;
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.support-card p {
+    margin: 0;
+
+    color: #777;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   SMALL TRUST BOX
+========================================================= */
+
+.support-trust {
+    margin-top: 22px;
+
+    padding: 18px 20px;
+
+    background: #fff2e5;
+
+    border: 1px solid #f6d6b8;
+
+    border-radius: 18px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+}
+
+.support-trust-icon {
+    font-size: 25px;
+}
+
+.support-trust strong {
+    display: block;
+
+    color: #9a3412;
+
+    font-size: 14px;
+
+    margin-bottom: 3px;
+}
+
+.support-trust span {
+    color: #8a5a3b;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   FAQ SECTION
+========================================================= */
+
+.faq-section {
+    padding: 90px 0;
+
+    background: #ffffff;
+}
+
+.section-heading {
+    max-width: 720px;
+
+    text-align: center;
+
+    margin: 0 auto 52px;
+}
+
+.section-label {
+    color: #f97316;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 8px;
+}
+
+.section-heading h2 {
+    color: #222;
+
+    font-size: 42px;
+    line-height: 1.2;
+
+    font-weight: 900;
+
+    margin: 8px 0 14px;
+}
+
+.section-heading p {
+    color: #777;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   FAQ CARDS
+========================================================= */
+
+.faq-card {
+    height: 100%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fffaf5,
+            #fff
+        );
+
+    border: 1px solid #f3dfcf;
+
+    border-radius: 22px;
+
+    padding: 30px;
+
+    transition: all 0.3s ease;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.faq-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    border-radius: 50%;
+
+    background: rgba(249,115,22,0.06);
+
+    right: -35px;
+    bottom: -35px;
+}
+
+.faq-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #f5bf91;
+
+    box-shadow:
+        0 18px 40px rgba(60,35,15,0.09);
+}
+
+.faq-number {
+    width: 48px;
+    height: 48px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f97316,
+            #ea580c
+        );
+
+    color: #fff;
+
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+    font-weight: 900;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 8px 18px rgba(249,115,22,0.20);
+}
+
+.faq-card h5 {
+    color: #222;
+
+    font-size: 18px;
+    font-weight: 800;
+
+    margin-bottom: 11px;
+}
+
+.faq-card p {
+    color: #777;
+
+    font-size: 14px;
+
+    line-height: 1.75;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.contact-cta {
+    padding: 85px 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #24150d,
+            #171717
+        );
+
+    color: white;
+
+    text-align: center;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.contact-cta::before {
+    content: "";
+
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    border: 1px solid rgba(249,115,22,0.20);
+
+    border-radius: 50%;
+
+    left: -130px;
+    top: -140px;
+}
+
+.contact-cta::after {
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    border: 1px solid rgba(249,115,22,0.14);
+
+    border-radius: 50%;
+
+    right: -180px;
+    bottom: -190px;
+}
+
+.contact-cta .container {
+    position: relative;
+    z-index: 2;
+}
+
+.contact-cta h2 {
+    font-size: 42px;
+
+    font-weight: 900;
+
+    margin-bottom: 13px;
+}
+
+.contact-cta p {
+    color: #d5d5d5;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+
+    margin-bottom: 28px;
+}
+
+.contact-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f97316,
+            #ea580c
+        );
+
+    color: white;
+
+    text-decoration: none;
+
+    padding: 14px 28px;
+
+    border-radius: 13px;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    box-shadow:
+        0 10px 25px rgba(249,115,22,0.22);
+
+    transition: all 0.3s ease;
+}
+
+.contact-cta-btn:hover {
+    color: white;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 32px rgba(249,115,22,0.32);
+}
+
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes contactFadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 991px) {
+
+    .contact-main {
+        padding: 70px 0;
+    }
+
+    .support-section {
+        padding-top: 10px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .contact-hero {
+        min-height: 410px;
+    }
+
+    .contact-hero h1 {
+        font-size: 42px;
+    }
+
+    .contact-hero p {
+        font-size: 16px;
+    }
+
+    .contact-main,
+    .faq-section {
+        padding: 60px 0;
+    }
+
+    .contact-form-card {
+        padding: 27px 22px;
+        border-radius: 22px;
+    }
+
+    .contact-form-header h2 {
+        font-size: 23px;
+    }
+
+    .contact-form-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+    }
+
+    .support-section h2 {
+        font-size: 32px;
+    }
+
+    .section-heading h2 {
+        font-size: 32px;
+    }
+
+    .faq-card {
+        padding: 25px;
+    }
+
+    .contact-cta {
+        padding: 65px 0;
+    }
+
+    .contact-cta h2 {
+        font-size: 31px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .contact-hero {
+        min-height: 390px;
+    }
+
+    .contact-hero-content {
+        padding: 20px;
+    }
+
+    .contact-hero h1 {
+        font-size: 35px;
+    }
+
+    .contact-hero-label {
+        font-size: 11px;
+        letter-spacing: 1.7px;
+    }
+
+    .contact-form-card {
+        padding: 23px 18px;
+    }
+
+    .contact-form-header {
+        gap: 11px;
+    }
+
+    .contact-form-header h2 {
+        font-size: 21px;
+    }
+
+    .support-card {
+        padding: 16px;
+    }
+
+    .support-icon {
+        width: 46px;
+        height: 46px;
+    }
+
+}
+
+</style>
+
+
+<div class="contact-page">
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="contact-hero">
+
+    <div class="contact-hero-content">
+
+        <div class="contact-hero-label">
+            Get In Touch
+        </div>
+
+        <h1>
+            Let’s <span>Connect</span> 📩
+        </h1>
+
+        <p>
+            Have a question, need help with an order,
+            or simply want to say hello?
+            We would love to hear from you.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CONTACT MAIN
+========================================================= -->
+
+<section class="contact-main">
+
+    <div class="container">
+
+        <div class="row g-5 align-items-start">
+
+
+            <!-- =================================================
+                 CONTACT FORM
+            ================================================= -->
+
+            <div class="col-lg-7">
+
+                <div class="contact-form-card">
+
+                    <div class="contact-form-header">
+
+                        <div class="contact-form-icon">
+                            💬
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                Send Us a Message
+                            </h2>
+
+                            <p>
+                                Fill in the details and our team will get back to you.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    {% if form.non_field_errors %}
+
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+
+                    {% endif %}
+
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+
+                        <!-- NAME -->
+
+                        <div class="mb-3">
+
+                            <label
+                                for="{{ form.name.id_for_label }}"
+                                class="form-label"
+                            >
+                                Full Name
+                            </label>
+
+                            {{ form.name }}
+
+                            {% if form.name.errors %}
+                                {{ form.name.errors }}
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="mb-3">
+
+                            <label
+                                for="{{ form.email.id_for_label }}"
+                                class="form-label"
+                            >
+                                Email Address
+                            </label>
+
+                            {{ form.email }}
+
+                            {% if form.email.errors %}
+                                {{ form.email.errors }}
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- SUBJECT -->
+
+                        <div class="mb-3">
+
+                            <label
+                                for="{{ form.subject.id_for_label }}"
+                                class="form-label"
+                            >
+                                Subject
+                            </label>
+
+                            {{ form.subject }}
+
+                            {% if form.subject.errors %}
+                                {{ form.subject.errors }}
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- MESSAGE -->
+
+                        <div class="mb-4">
+
+                            <label
+                                for="{{ form.message.id_for_label }}"
+                                class="form-label"
+                            >
+                                Your Message
+                            </label>
+
+                            {{ form.message }}
+
+                            {% if form.message.errors %}
+                                {{ form.message.errors }}
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- BUTTON -->
+
+                        <button
+                            type="submit"
+                            class="contact-send-btn"
+                        >
+                            Send Message &nbsp; 📤
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 SUPPORT
+            ================================================= -->
+
+            <div class="col-lg-5">
+
+                <div class="support-section">
+
+                    <div class="support-label">
+                        Customer Support
+                    </div>
+
+                    <h2>
+                        We’re Here to Help 🤝
+                    </h2>
+
+                    <p class="support-description">
+                        Need help with an order, payment or account?
+                        Our support team is always happy to assist you.
+                    </p>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="support-card">
+
+                        <div class="support-icon">
+                            📧
+                        </div>
+
+                        <div>
+
+                            <h6>
+                                Email Support
+                            </h6>
+
+                            <p>
+                                support@kitchennest.com
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PHONE -->
+
+                    <div class="support-card">
+
+                        <div class="support-icon">
+                            📞
+                        </div>
+
+                        <div>
+
+                            <h6>
+                                Phone Support
+                            </h6>
+
+                            <p>
+                                +91 98765 43210
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- HOURS -->
+
+                    <div class="support-card">
+
+                        <div class="support-icon">
+                            🕐
+                        </div>
+
+                        <div>
+
+                            <h6>
+                                Support Hours
+                            </h6>
+
+                            <p>
+                                Monday - Saturday, 9 AM - 6 PM
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOCATION -->
+
+                    <div class="support-card">
+
+                        <div class="support-icon">
+                            📍
+                        </div>
+
+                        <div>
+
+                            <h6>
+                                Location
+                            </h6>
+
+                            <p>
+                                Maharashtra, India
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TRUST BOX -->
+
+                    <div class="support-trust">
+
+                        <div class="support-trust-icon">
+                            ❤️
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                We care about your experience
+                            </strong>
+
+                            <span>
+                                Your feedback helps us make KitchenNest better.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FAQ
+========================================================= -->
+
+<section class="faq-section">
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                FAQ
+            </div>
+
+            <h2>
+                Frequently Asked Questions ❓
+            </h2>
+
+            <p>
+                Quick answers to some common questions
+                about KitchenNest.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- FAQ 1 -->
+
+            <div class="col-md-4">
+
+                <div class="faq-card">
+
+                    <div class="faq-number">
+                        01
+                    </div>
+
+                    <h5>
+                        How can I place an order?
+                    </h5>
+
+                    <p>
+                        Go to the Discover page, choose your
+                        favourite homemade dish and add it to
+                        your cart. Then proceed to checkout.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FAQ 2 -->
+
+            <div class="col-md-4">
+
+                <div class="faq-card">
+
+                    <div class="faq-number">
+                        02
+                    </div>
+
+                    <h5>
+                        Can I discover different chefs?
+                    </h5>
+
+                    <p>
+                        Yes. Visit the Chefs section to explore
+                        talented home chefs and discover the
+                        delicious dishes they prepare.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FAQ 3 -->
+
+            <div class="col-md-4">
+
+                <div class="faq-card">
+
+                    <div class="faq-number">
+                        03
+                    </div>
+
+                    <h5>
+                        How can I track my order?
+                    </h5>
+
+                    <p>
+                        After placing an order, you can check
+                        the current order status from your
+                        Orders page.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CTA
+========================================================= -->
+
+<section class="contact-cta">
+
+    <div class="container">
+
+        <h2>
+            Ready for Homemade Goodness? ❤️
+        </h2>
+
+        <p>
+            Discover delicious meals prepared by talented
+            home chefs and enjoy the taste of home.
+        </p>
+
+        <a
+            href="{% url 'discover' %}"
+            class="contact-cta-btn"
+        >
+            🍽️ Explore Dishes
+        </a>
+
+    </div>
+
+</section>
+
+
+</div>
+
+
+{% endblock %}

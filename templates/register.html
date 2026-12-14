@@ -1,0 +1,473 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register - KitchenNest{% endblock %}
+
+{% block content %}
+
+<style>
+
+    /* ==================== REGISTER PAGE ==================== */
+
+    .register-page {
+        width: 100%;
+        min-height: calc(100vh - 70px);
+        display: flex;
+    }
+
+
+    /* ==================== LEFT REGISTER FORM ==================== */
+
+    .register-form-section {
+        width: 50%;
+        min-height: calc(100vh - 70px);
+
+        background: #fffaf5;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 45px 50px;
+    }
+
+    .register-content {
+        width: 100%;
+        max-width: 450px;
+    }
+
+
+    /* ==================== BRAND ==================== */
+
+    .register-brand {
+        color: #f97316;
+        font-size: 34px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .register-title {
+        color: #222;
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .register-subtitle {
+        color: #777;
+        margin-bottom: 25px;
+    }
+
+
+    /* ==================== FORM ==================== */
+
+    .register-form-section .form-label {
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .register-form-section .form-control {
+        width: 100%;
+        height: 50px;
+
+        background: #ffffff;
+
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+
+        padding: 12px 15px;
+
+        font-size: 15px;
+    }
+
+    .register-form-section .form-control:focus {
+        border-color: #f97316;
+
+        box-shadow:
+            0 0 0 3px
+            rgba(249, 115, 22, 0.12);
+    }
+
+
+    /* ==================== FORM ERRORS ==================== */
+
+    .register-form-section .errorlist {
+        list-style: none;
+        padding: 0;
+        margin: 5px 0 0;
+
+        color: #dc2626;
+        font-size: 13px;
+    }
+
+    .register-form-section .errorlist li {
+        margin-bottom: 3px;
+    }
+
+    .register-error {
+        background: #fff1f1;
+        color: #dc2626;
+
+        border: 1px solid #fecaca;
+        border-radius: 10px;
+
+        padding: 12px 15px;
+
+        margin-bottom: 20px;
+
+        font-size: 14px;
+    }
+
+
+    /* ==================== REGISTER BUTTON ==================== */
+
+    .register-btn {
+        width: 100%;
+        height: 52px;
+
+        background: #f97316;
+        border: 1px solid #f97316;
+        border-radius: 12px;
+
+        color: white;
+
+        font-size: 17px;
+        font-weight: 600;
+
+        margin-top: 8px;
+
+        transition: all 0.3s ease;
+    }
+
+    .register-btn:hover {
+        background: #ea580c;
+        border-color: #ea580c;
+        color: white;
+
+        transform: translateY(-1px);
+    }
+
+
+    /* ==================== LOGIN LINK ==================== */
+
+    .login-text {
+        text-align: center;
+
+        margin-top: 22px;
+
+        color: #666;
+    }
+
+    .login-text a {
+        color: #f97316;
+
+        font-weight: 600;
+
+        text-decoration: none;
+    }
+
+    .login-text a:hover {
+        color: #ea580c;
+        text-decoration: underline;
+    }
+
+
+    /* ==================== RIGHT IMAGE ==================== */
+
+    .register-image-section {
+        width: 50%;
+        min-height: calc(100vh - 70px);
+
+        background-image:
+            linear-gradient(
+                rgba(0, 0, 0, 0.22),
+                rgba(0, 0, 0, 0.22)
+            ),
+            url('{% static "images/register-bg.png" %}');
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .register-image-content {
+        max-width: 500px;
+        padding: 30px;
+
+        text-align: center;
+        color: white;
+    }
+
+    .register-image-content h1 {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .register-image-content p {
+        font-size: 18px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+
+    /* ==================== TABLET ==================== */
+
+    @media (max-width: 991px) {
+
+        .register-page {
+            flex-direction: column;
+        }
+
+        .register-form-section {
+            width: 100%;
+            min-height: auto;
+
+            padding: 45px 25px;
+
+            order: 1;
+        }
+
+        .register-image-section {
+            width: 100%;
+            min-height: 350px;
+
+            order: 2;
+        }
+
+    }
+
+
+    /* ==================== MOBILE ==================== */
+
+    @media (max-width: 576px) {
+
+        .register-form-section {
+            padding: 40px 20px;
+        }
+
+        .register-image-section {
+            min-height: 280px;
+        }
+
+        .register-image-content {
+            padding: 20px;
+        }
+
+        .register-image-content h1 {
+            font-size: 36px;
+        }
+
+        .register-image-content p {
+            font-size: 15px;
+        }
+
+        .register-brand {
+            font-size: 30px;
+        }
+
+        .register-title {
+            font-size: 26px;
+        }
+
+    }
+
+</style>
+
+<!-- ==================== REGISTER PAGE ==================== -->
+
+<div class="register-page">
+
+```
+<!-- ==================== LEFT REGISTER FORM ==================== -->
+
+<div class="register-form-section">
+
+    <div class="register-content">
+
+
+        <!-- Brand -->
+
+        <div class="register-brand">
+            KitchenNest
+        </div>
+
+
+        <!-- Title -->
+
+        <h2 class="register-title">
+            Create Your Account
+        </h2>
+
+
+        <!-- Subtitle -->
+
+        <p class="register-subtitle">
+            Join KitchenNest and start your homemade food journey.
+        </p>
+
+
+        <!-- General Errors -->
+
+        {% if form.non_field_errors %}
+
+            <div class="register-error">
+                {{ form.non_field_errors }}
+            </div>
+
+        {% endif %}
+
+
+        <!-- Register Form -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <!-- Username -->
+
+            <div class="mb-3">
+
+                <label
+                    class="form-label"
+                    for="{{ form.username.id_for_label }}"
+                >
+                    Username
+                </label>
+
+                {{ form.username }}
+
+                {% if form.username.errors %}
+
+                    {{ form.username.errors }}
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="mb-3">
+
+                <label
+                    class="form-label"
+                    for="{{ form.email.id_for_label }}"
+                >
+                    Email Address
+                </label>
+
+                {{ form.email }}
+
+                {% if form.email.errors %}
+
+                    {{ form.email.errors }}
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Password -->
+
+            <div class="mb-3">
+
+                <label
+                    class="form-label"
+                    for="{{ form.password.id_for_label }}"
+                >
+                    Password
+                </label>
+
+                {{ form.password }}
+
+                {% if form.password.errors %}
+
+                    {{ form.password.errors }}
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Confirm Password -->
+
+            <div class="mb-3">
+
+                <label
+                    class="form-label"
+                    for="{{ form.confirm_password.id_for_label }}"
+                >
+                    Confirm Password
+                </label>
+
+                {{ form.confirm_password }}
+
+                {% if form.confirm_password.errors %}
+
+                    {{ form.confirm_password.errors }}
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Register Button -->
+
+            <button
+                type="submit"
+                class="register-btn"
+            >
+                Create Account
+            </button>
+
+        </form>
+
+
+        <!-- Login -->
+
+        <div class="login-text">
+
+            Already have an account?
+
+            <a href="{% url 'login' %}">
+                Login here
+            </a>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- ==================== RIGHT IMAGE ==================== -->
+
+<div class="register-image-section">
+
+    <div class="register-image-content">
+
+        <h1>
+            Welcome to KitchenNest 🍳
+        </h1>
+
+        <p>
+            Join our community and discover delicious
+            homemade food prepared by talented home chefs.
+        </p>
+
+    </div>
+
+</div>
+```
+
+</div>
+
+{% endblock %}

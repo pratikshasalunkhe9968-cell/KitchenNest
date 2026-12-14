@@ -1,0 +1,1319 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout - KitchenNest{% endblock %}
+
+{% block content %}
+
+<style>
+
+    /* =========================================================
+       CHECKOUT PAGE
+    ========================================================= */
+
+    .checkout-page {
+        min-height: 80vh;
+        padding-bottom: 80px;
+        background: #fffaf5;
+        color: #2d211b;
+    }
+
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .checkout-hero {
+        min-height: 320px;
+        position: relative;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        text-align: center;
+
+        overflow: hidden;
+
+        background:
+            linear-gradient(
+                135deg,
+                rgba(32, 20, 14, 0.84),
+                rgba(126, 54, 12, 0.58)
+            ),
+            url('{% static "images/cart-bg.png" %}');
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+
+    .checkout-hero::before {
+        content: "";
+        position: absolute;
+
+        width: 260px;
+        height: 260px;
+
+        left: -90px;
+        top: -100px;
+
+        border-radius: 50%;
+
+        border: 1px solid rgba(255,255,255,0.15);
+    }
+
+
+    .checkout-hero::after {
+        content: "";
+        position: absolute;
+
+        width: 320px;
+        height: 320px;
+
+        right: -120px;
+        bottom: -170px;
+
+        border-radius: 50%;
+
+        border: 1px solid rgba(255,255,255,0.12);
+    }
+
+
+    .checkout-hero-content {
+        position: relative;
+        z-index: 2;
+
+        padding: 45px 20px;
+    }
+
+
+    .checkout-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+
+        padding: 9px 18px;
+
+        border-radius: 50px;
+
+        background: rgba(255,255,255,0.13);
+
+        border: 1px solid rgba(255,255,255,0.25);
+
+        color: #fff;
+
+        font-size: 12px;
+        font-weight: 800;
+
+        letter-spacing: 1px;
+
+        margin-bottom: 18px;
+
+        backdrop-filter: blur(8px);
+    }
+
+
+    .checkout-hero h1 {
+        margin: 0 0 12px;
+
+        color: #fff;
+
+        font-size: 47px;
+        font-weight: 900;
+
+        letter-spacing: -1px;
+    }
+
+
+    .checkout-hero p {
+        margin: 0;
+
+        color: rgba(255,255,255,0.88);
+
+        font-size: 17px;
+    }
+
+
+    /* =========================================================
+       CONTENT
+    ========================================================= */
+
+    .checkout-content {
+        padding-top: 50px;
+    }
+
+
+    .checkout-container {
+        max-width: 1180px;
+    }
+
+
+    /* =========================================================
+       ERROR
+    ========================================================= */
+
+    .checkout-error {
+        margin-bottom: 22px;
+
+        padding: 14px 18px;
+
+        border-radius: 12px;
+
+        background: #fff1f0;
+
+        border: 1px solid #ffc8c3;
+
+        color: #c0392b;
+
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+
+    /* =========================================================
+       CARD
+    ========================================================= */
+
+    .checkout-card {
+        margin-bottom: 24px;
+
+        overflow: hidden;
+
+        background: #fff;
+
+        border: 1px solid rgba(239,125,47,0.10);
+
+        border-radius: 22px;
+
+        box-shadow:
+            0 12px 35px rgba(80,42,18,0.08);
+    }
+
+
+    .checkout-card-body {
+        padding: 30px;
+    }
+
+
+    .section-heading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        margin-bottom: 25px;
+    }
+
+
+    .section-icon {
+        width: 45px;
+        height: 45px;
+
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 13px;
+
+        background: #fff1e6;
+
+        font-size: 21px;
+    }
+
+
+    .section-title {
+        margin: 0;
+
+        color: #2d211b;
+
+        font-size: 22px;
+        font-weight: 800;
+    }
+
+
+    .section-subtitle {
+        margin: 3px 0 0;
+
+        color: #999;
+
+        font-size: 13px;
+    }
+
+
+    /* =========================================================
+       ORDER ITEM
+    ========================================================= */
+
+    .order-item {
+        display: flex;
+        align-items: center;
+
+        gap: 17px;
+
+        padding: 18px 0;
+
+        border-bottom: 1px solid #f1ebe6;
+    }
+
+
+    .order-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+
+    .dish-icon {
+        width: 62px;
+        height: 62px;
+
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 15px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #fff0e3,
+                #ffe1c8
+            );
+
+        font-size: 27px;
+    }
+
+
+    .dish-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+
+    .dish-name {
+        margin-bottom: 5px;
+
+        color: #2d211b;
+
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+
+    .chef-name {
+        margin-bottom: 6px;
+
+        color: #777;
+
+        font-size: 13px;
+    }
+
+
+    .quantity {
+        display: inline-flex;
+
+        padding: 5px 10px;
+
+        border-radius: 20px;
+
+        background: #faf5f0;
+
+        color: #777;
+
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+
+    .item-price {
+        color: #f97316;
+
+        font-size: 17px;
+        font-weight: 800;
+
+        white-space: nowrap;
+    }
+
+
+    /* =========================================================
+       ADDRESS
+    ========================================================= */
+
+    .address-note {
+        display: flex;
+        align-items: flex-start;
+
+        gap: 10px;
+
+        padding: 13px 15px;
+
+        margin-bottom: 23px;
+
+        border-radius: 12px;
+
+        background: #fff8f1;
+
+        border: 1px solid #ffe4cf;
+
+        color: #76553d;
+
+        font-size: 13px;
+
+        line-height: 1.5;
+    }
+
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+
+    .form-label {
+        display: block;
+
+        margin-bottom: 8px;
+
+        color: #332720;
+
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+
+    .required-star {
+        color: #f97316;
+    }
+
+
+    .form-control {
+        width: 100%;
+
+        padding: 13px 15px;
+
+        border: 1px solid #e2d9d1;
+
+        border-radius: 12px;
+
+        background: #fffdfb;
+
+        color: #332720;
+
+        font-size: 14px;
+
+        outline: none;
+
+        transition: 0.25s ease;
+    }
+
+
+    .form-control::placeholder {
+        color: #aaa;
+    }
+
+
+    .form-control:focus {
+        border-color: #f97316;
+
+        background: #fff;
+
+        box-shadow:
+            0 0 0 4px rgba(249,115,22,0.10);
+    }
+
+
+    textarea.form-control {
+        min-height: 125px;
+
+        resize: vertical;
+    }
+
+
+    .input-hint {
+        margin-top: 6px;
+
+        color: #999;
+
+        font-size: 12px;
+    }
+
+
+    /* =========================================================
+       SUMMARY
+    ========================================================= */
+
+    .summary-card {
+        position: sticky;
+        top: 90px;
+    }
+
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        margin-bottom: 15px;
+
+        color: #777;
+
+        font-size: 14px;
+    }
+
+
+    .summary-row strong {
+        color: #332720;
+    }
+
+
+    .free-delivery {
+        color: #24965d !important;
+    }
+
+
+    .summary-divider {
+        margin: 20px 0;
+
+        border: 0;
+
+        border-top: 1px dashed #dfd4cb;
+    }
+
+
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        margin: 20px 0;
+    }
+
+
+    .total-label {
+        color: #2d211b;
+
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+
+    .total-price {
+        color: #f97316;
+
+        font-size: 25px;
+        font-weight: 900;
+    }
+
+
+    /* =========================================================
+       BENEFITS
+    ========================================================= */
+
+    .checkout-benefits {
+        display: grid;
+        gap: 10px;
+
+        margin: 20px 0;
+
+        padding: 16px 0;
+
+        border-top: 1px solid #f2ebe5;
+        border-bottom: 1px solid #f2ebe5;
+    }
+
+
+    .benefit {
+        display: flex;
+        align-items: center;
+
+        gap: 10px;
+
+        color: #666;
+
+        font-size: 13px;
+    }
+
+
+    .benefit-icon {
+        width: 29px;
+        height: 29px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 8px;
+
+        background: #fff1e6;
+
+        font-size: 14px;
+    }
+
+
+    /* =========================================================
+       PLACE ORDER
+    ========================================================= */
+
+    .place-order-btn {
+        width: 100%;
+
+        padding: 15px 20px;
+
+        border: none;
+
+        border-radius: 13px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #f97316,
+                #ea580c
+            );
+
+        color: #fff;
+
+        font-size: 16px;
+        font-weight: 800;
+
+        cursor: pointer;
+
+        box-shadow:
+            0 9px 20px rgba(249,115,22,0.22);
+
+        transition: 0.3s ease;
+    }
+
+
+    .place-order-btn:hover {
+        transform: translateY(-2px);
+
+        box-shadow:
+            0 13px 26px rgba(249,115,22,0.30);
+    }
+
+
+    .secure-text {
+        margin: 13px 0 0;
+
+        text-align: center;
+
+        color: #999;
+
+        font-size: 12px;
+    }
+
+
+    /* =========================================================
+       BACK CART
+    ========================================================= */
+
+    .back-cart {
+        display: inline-flex;
+        align-items: center;
+
+        gap: 7px;
+
+        margin: 0 0 5px 4px;
+
+        color: #f97316;
+
+        text-decoration: none;
+
+        font-size: 14px;
+        font-weight: 700;
+
+        transition: 0.25s ease;
+    }
+
+
+    .back-cart:hover {
+        color: #ea580c;
+
+        transform: translateX(-3px);
+    }
+
+
+    /* =========================================================
+       EMPTY CART
+    ========================================================= */
+
+    .empty-checkout {
+        max-width: 650px;
+
+        margin: 50px auto;
+
+        padding: 50px 30px;
+
+        text-align: center;
+
+        background: #fff;
+
+        border-radius: 25px;
+
+        box-shadow:
+            0 12px 35px rgba(80,42,18,0.08);
+    }
+
+
+    .empty-icon {
+        width: 85px;
+        height: 85px;
+
+        margin: 0 auto 20px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 50%;
+
+        background: #fff1e6;
+
+        font-size: 40px;
+    }
+
+
+    .empty-checkout h2 {
+        margin-bottom: 10px;
+
+        color: #2d211b;
+
+        font-weight: 800;
+    }
+
+
+    .empty-checkout p {
+        margin-bottom: 25px;
+
+        color: #888;
+    }
+
+
+    .discover-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 12px 24px;
+
+        border-radius: 12px;
+
+        background: #f97316;
+
+        color: #fff;
+
+        text-decoration: none;
+
+        font-weight: 700;
+
+        transition: 0.25s ease;
+    }
+
+
+    .discover-btn:hover {
+        background: #ea580c;
+
+        color: #fff;
+
+        transform: translateY(-2px);
+    }
+
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+
+    @media (max-width: 991px) {
+
+        .summary-card {
+            position: static;
+        }
+
+    }
+
+
+    @media (max-width: 768px) {
+
+        .checkout-hero {
+            min-height: 270px;
+        }
+
+
+        .checkout-hero h1 {
+            font-size: 34px;
+        }
+
+
+        .checkout-hero p {
+            font-size: 15px;
+        }
+
+
+        .checkout-content {
+            padding-top: 30px;
+        }
+
+
+        .checkout-card-body {
+            padding: 21px;
+        }
+
+
+        .section-title {
+            font-size: 19px;
+        }
+
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+
+            font-size: 18px;
+        }
+
+
+        .order-item {
+            gap: 12px;
+        }
+
+
+        .dish-icon {
+            width: 52px;
+            height: 52px;
+
+            border-radius: 12px;
+
+            font-size: 22px;
+        }
+
+
+        .dish-name {
+            font-size: 15px;
+        }
+
+
+        .chef-name {
+            font-size: 12px;
+        }
+
+
+        .item-price {
+            font-size: 15px;
+        }
+
+
+        .total-label {
+            font-size: 18px;
+        }
+
+
+        .total-price {
+            font-size: 22px;
+        }
+
+    }
+
+
+    @media (max-width: 480px) {
+
+        .checkout-hero h1 {
+            font-size: 30px;
+        }
+
+
+        .checkout-card-body {
+            padding: 18px;
+        }
+
+
+        .order-item {
+            align-items: flex-start;
+        }
+
+
+        .item-price {
+            margin-top: 5px;
+        }
+
+
+        .empty-checkout {
+            margin: 35px 15px;
+
+            padding: 40px 20px;
+        }
+
+    }
+
+</style>
+
+
+<div class="checkout-page">
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section class="checkout-hero">
+
+        <div class="checkout-hero-content">
+
+            <div class="checkout-badge">
+                🛍️ KITCHENNEST CHECKOUT
+            </div>
+
+            <h1>
+                Complete Your Order
+            </h1>
+
+            <p>
+                Enter your delivery details and enjoy
+                homemade goodness. ❤️
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CONTENT
+    ====================================================== -->
+
+    <section class="checkout-content">
+
+        <div class="container checkout-container">
+
+            {% if cart_items %}
+
+                {% if error %}
+
+                    <div class="checkout-error">
+                        ⚠️ {{ error }}
+                    </div>
+
+                {% endif %}
+
+
+                <!-- IMPORTANT:
+                     POST FORM + CSRF TOKEN
+                -->
+
+                <form
+                    method="POST"
+                    action="{% url 'checkout' %}"
+                >
+
+                    {% csrf_token %}
+
+
+                    <div class="row g-4">
+
+
+                        <!-- =================================================
+                             LEFT
+                        ================================================== -->
+
+                        <div class="col-lg-8">
+
+
+                            <!-- ORDER -->
+
+                            <div class="checkout-card">
+
+                                <div class="checkout-card-body">
+
+                                    <div class="section-heading">
+
+                                        <div class="section-icon">
+                                            🛍️
+                                        </div>
+
+                                        <div>
+
+                                            <h2 class="section-title">
+                                                Your Order
+                                            </h2>
+
+                                            <p class="section-subtitle">
+                                                Review your selected dishes
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    {% for item in cart_items %}
+
+                                        <div class="order-item">
+
+                                            <div class="dish-icon">
+                                                🍛
+                                            </div>
+
+
+                                            <div class="dish-info">
+
+                                                <div class="dish-name">
+                                                    {{ item.dish.name }}
+                                                </div>
+
+                                                <div class="chef-name">
+                                                    👨‍🍳 Chef {{ item.dish.chef.name }}
+                                                </div>
+
+                                                <span class="quantity">
+                                                    Quantity: {{ item.quantity }}
+                                                </span>
+
+                                            </div>
+
+
+                                            <div class="item-price">
+                                                ₹{{ item.total_price }}
+                                            </div>
+
+                                        </div>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- DELIVERY ADDRESS -->
+
+                            <div class="checkout-card">
+
+                                <div class="checkout-card-body">
+
+                                    <div class="section-heading">
+
+                                        <div class="section-icon">
+                                            📍
+                                        </div>
+
+                                        <div>
+
+                                            <h2 class="section-title">
+                                                Delivery Address
+                                            </h2>
+
+                                            <p class="section-subtitle">
+                                                Where should we deliver your order?
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="address-note">
+
+                                        <span>
+                                            💡
+                                        </span>
+
+                                        <span>
+                                            Enter your complete and accurate
+                                            address so your order reaches you safely.
+                                        </span>
+
+                                    </div>
+
+
+                                    <!-- ADDRESS -->
+
+                                    <div class="form-group">
+
+                                        <label
+                                            for="address"
+                                            class="form-label"
+                                        >
+                                            Full Address
+                                            <span class="required-star">*</span>
+                                        </label>
+
+                                        <textarea
+                                            id="address"
+                                            name="address"
+                                            class="form-control"
+                                            rows="4"
+                                            placeholder="House / Flat No., Street, Area, Landmark..."
+                                            autocomplete="street-address"
+                                            required
+                                        ></textarea>
+
+                                    </div>
+
+
+                                    <div class="row">
+
+                                        <!-- CITY -->
+
+                                        <div class="col-md-6">
+
+                                            <div class="form-group">
+
+                                                <label
+                                                    for="city"
+                                                    class="form-label"
+                                                >
+                                                    City
+                                                    <span class="required-star">*</span>
+                                                </label>
+
+                                                <input
+                                                    type="text"
+                                                    id="city"
+                                                    name="city"
+                                                    class="form-control"
+                                                    placeholder="Enter your city"
+                                                    autocomplete="address-level2"
+                                                    required
+                                                >
+
+                                            </div>
+
+                                        </div>
+
+
+                                        <!-- PINCODE -->
+
+                                        <div class="col-md-6">
+
+                                            <div class="form-group">
+
+                                                <label
+                                                    for="pincode"
+                                                    class="form-label"
+                                                >
+                                                    Pincode
+                                                    <span class="required-star">*</span>
+                                                </label>
+
+                                                <input
+                                                    type="text"
+                                                    id="pincode"
+                                                    name="pincode"
+                                                    class="form-control"
+                                                    placeholder="Enter 6-digit pincode"
+                                                    maxlength="6"
+                                                    minlength="6"
+                                                    pattern="[0-9]{6}"
+                                                    inputmode="numeric"
+                                                    autocomplete="postal-code"
+                                                    required
+                                                >
+
+                                                <div class="input-hint">
+                                                    Enter your 6-digit pincode
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- BACK TO CART -->
+
+                            <a
+                                href="{% url 'cart' %}"
+                                class="back-cart"
+                            >
+                                ← Back to Cart
+                            </a>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             RIGHT - SUMMARY
+                        ================================================== -->
+
+                        <div class="col-lg-4">
+
+                            <div class="checkout-card summary-card">
+
+                                <div class="checkout-card-body">
+
+                                    <div class="section-heading">
+
+                                        <div class="section-icon">
+                                            🧾
+                                        </div>
+
+                                        <div>
+
+                                            <h2 class="section-title">
+                                                Order Summary
+                                            </h2>
+
+                                            <p class="section-subtitle">
+                                                Your order total
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="summary-row">
+
+                                        <span>
+                                            Subtotal
+                                        </span>
+
+                                        <strong>
+                                            ₹{{ total }}
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div class="summary-row">
+
+                                        <span>
+                                            Delivery
+                                        </span>
+
+                                        <strong class="free-delivery">
+                                            FREE
+                                        </strong>
+
+                                    </div>
+
+
+                                    <hr class="summary-divider">
+
+
+                                    <div class="total-row">
+
+                                        <span class="total-label">
+                                            Total
+                                        </span>
+
+                                        <span class="total-price">
+                                            ₹{{ total }}
+                                        </span>
+
+                                    </div>
+
+
+                                    <!-- BENEFITS -->
+
+                                    <div class="checkout-benefits">
+
+                                        <div class="benefit">
+
+                                            <span class="benefit-icon">
+                                                🚚
+                                            </span>
+
+                                            <span>
+                                                Free delivery
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="benefit">
+
+                                            <span class="benefit-icon">
+                                                🏠
+                                            </span>
+
+                                            <span>
+                                                Fresh homemade food
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="benefit">
+
+                                            <span class="benefit-icon">
+                                                ❤️
+                                            </span>
+
+                                            <span>
+                                                Prepared with care
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- PLACE ORDER -->
+
+                                    <button
+                                        type="submit"
+                                        class="place-order-btn"
+                                    >
+                                        🛍️ Place Order
+                                    </button>
+
+
+                                    <p class="secure-text">
+                                        🔒 Your order is securely submitted.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+
+            {% else %}
+
+                <!-- EMPTY -->
+
+                <div class="empty-checkout">
+
+                    <div class="empty-icon">
+                        🛒
+                    </div>
+
+                    <h2>
+                        Your Cart is Empty
+                    </h2>
+
+                    <p>
+                        Add some delicious homemade dishes
+                        before proceeding to checkout.
+                    </p>
+
+                    <a
+                        href="{% url 'discover' %}"
+                        class="discover-btn"
+                    >
+                        🍽️ Explore Dishes
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

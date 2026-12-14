@@ -1,0 +1,362 @@
+{% extends 'base.html' %}
+
+{% block title %}
+KitchenNest - Homemade Food Marketplace
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="py-5">
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <span class="badge bg-warning text-dark mb-3">
+                    Homemade • Fresh • Delicious
+                </span>
+
+                <h1 class="display-4 fw-bold">
+                    Discover Homemade Food
+                    <span class="text-warning">Made With Love</span>
+                </h1>
+
+                <p class="lead text-muted mt-3">
+                    Order delicious homemade meals from talented local cooks
+                    and enjoy fresh food delivered to your doorstep.
+                </p>
+
+                <div class="mt-4">
+
+                    <a href="/discover/" class="btn btn-primary btn-lg me-2">
+                        Explore Dishes
+                    </a>
+
+                    <a href="/chefs/" class="btn btn-outline-dark btn-lg">
+                        Meet Our Chefs
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6 text-center mt-4 mt-lg-0">
+
+                <div class="p-5 bg-white rounded-4 shadow">
+                    <div style="font-size: 100px;">
+                        🍛
+                    </div>
+
+                    <h3 class="fw-bold mt-3">
+                        Fresh Homemade Meals
+                    </h3>
+
+                    <p class="text-muted">
+                        Cooked fresh by passionate home chefs.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Featured Dishes -->
+<section class="py-5 bg-white">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="text-warning fw-bold">
+                OUR SPECIALS
+            </span>
+
+            <h2 class="fw-bold mt-2">
+                Featured Dishes
+            </h2>
+
+            <p class="text-muted">
+                Explore some of our most loved homemade dishes.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- Dish 1 -->
+            <div class="col-md-4">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="text-center p-4 bg-light"
+                         style="font-size: 80px;">
+                        🍛
+                    </div>
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold">
+                            Homemade Thali
+                        </h5>
+
+                        <p class="text-muted">
+                            Traditional homemade meal with delicious
+                            Indian flavours.
+                        </p>
+
+                        <div class="d-flex justify-content-between">
+
+                            <strong>
+                                ₹180
+                            </strong>
+
+                            <span>
+                                ⭐ 4.8
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Dish 2 -->
+            <div class="col-md-4">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="text-center p-4 bg-light"
+                         style="font-size: 80px;">
+                        🥘
+                    </div>
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold">
+                            Paneer Masala
+                        </h5>
+
+                        <p class="text-muted">
+                            Creamy and delicious paneer prepared
+                            with homemade spices.
+                        </p>
+
+                        <div class="d-flex justify-content-between">
+
+                            <strong>
+                                ₹160
+                            </strong>
+
+                            <span>
+                                ⭐ 4.7
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Dish 3 -->
+            <div class="col-md-4">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="text-center p-4 bg-light"
+                         style="font-size: 80px;">
+                        🥗
+                    </div>
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold">
+                            Healthy Veg Bowl
+                        </h5>
+
+                        <p class="text-muted">
+                            Fresh vegetables and nutritious ingredients
+                            prepared at home.
+                        </p>
+
+                        <div class="d-flex justify-content-between">
+
+                            <strong>
+                                ₹140
+                            </strong>
+
+                            <span>
+                                ⭐ 4.9
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Popular Cooks -->
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="text-warning fw-bold">
+                MEET OUR COOKS
+            </span>
+
+            <h2 class="fw-bold mt-2">
+                Popular Home Chefs
+            </h2>
+
+            <p class="text-muted">
+                Meet talented cooks who bring homemade flavours to you.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="card border-0 shadow-sm text-center p-4">
+
+                    <div style="font-size: 70px;">
+                        👩‍🍳
+                    </div>
+
+                    <h5 class="fw-bold mt-3">
+                        Chef Priya
+                    </h5>
+
+                    <p class="text-muted">
+                        Maharashtrian Cuisine
+                    </p>
+
+                    <div>
+                        ⭐ 4.9
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card border-0 shadow-sm text-center p-4">
+
+                    <div style="font-size: 70px;">
+                        👨‍🍳
+                    </div>
+
+                    <h5 class="fw-bold mt-3">
+                        Chef Rahul
+                    </h5>
+
+                    <p class="text-muted">
+                        North Indian Cuisine
+                    </p>
+
+                    <div>
+                        ⭐ 4.8
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card border-0 shadow-sm text-center p-4">
+
+                    <div style="font-size: 70px;">
+                        👩‍🍳
+                    </div>
+
+                    <h5 class="fw-bold mt-3">
+                        Chef Sneha
+                    </h5>
+
+                    <p class="text-muted">
+                        Healthy Homemade Food
+                    </p>
+
+                    <div>
+                        ⭐ 4.9
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Offer Section -->
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="p-5 rounded-4 shadow-sm bg-warning">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <h2 class="fw-bold">
+                        🎉 Special Offer
+                    </h2>
+
+                    <p class="mb-0">
+                        Get 20% OFF on your first homemade food order!
+                    </p>
+
+                </div>
+
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+                    <a href="/discover/"
+                       class="btn btn-dark btn-lg">
+                        Order Now
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

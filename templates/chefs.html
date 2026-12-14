@@ -1,0 +1,1640 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Chefs - KitchenNest{% endblock %}
+
+{% block content %}
+
+<!-- =========================================================
+     CHEFS HERO
+========================================================= -->
+
+<section class="chefs-hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-decoration hero-decoration-one">🍃</div>
+    <div class="hero-decoration hero-decoration-two">🥕</div>
+    <div class="hero-decoration hero-decoration-three">🌿</div>
+
+    <div class="container hero-content">
+
+        <div class="hero-inner text-center">
+
+            <div class="hero-badge">
+                <span>👩‍🍳</span>
+                MEET OUR CHEFS
+            </div>
+
+            <h1>
+                Meet The Heart Behind
+                <span>Every Dish</span>
+            </h1>
+
+            <p>
+                Discover talented home chefs who turn fresh ingredients,
+                family recipes and passion into delicious homemade meals.
+            </p>
+
+            <div class="hero-features">
+
+                <div class="hero-feature">
+                    <div class="feature-icon">🏠</div>
+                    <div>
+                        <strong>Homemade</strong>
+                        <small>Made at home</small>
+                    </div>
+                </div>
+
+                <div class="hero-feature">
+                    <div class="feature-icon">🥕</div>
+                    <div>
+                        <strong>Fresh Ingredients</strong>
+                        <small>Quality & fresh</small>
+                    </div>
+                </div>
+
+                <div class="hero-feature">
+                    <div class="feature-icon">❤️</div>
+                    <div>
+                        <strong>Made With Love</strong>
+                        <small>Cooked with care</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CHEFS SECTION
+========================================================= -->
+
+<section class="chefs-section">
+
+    <div class="container">
+
+        <!-- SECTION HEADING -->
+
+        <div class="section-heading text-center">
+
+            <div class="section-label">
+                <span></span>
+                OUR TALENTED CHEFS
+                <span></span>
+            </div>
+
+            <h2>
+                Meet Our <span>Home Chefs</span>
+            </h2>
+
+            <p>
+                Passionate cooks. Authentic recipes.
+                Homemade flavours that feel like home.
+            </p>
+
+        </div>
+
+
+        <!-- CHEF CARDS -->
+
+        <div class="row g-4">
+
+            {% for chef in chefs %}
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="chef-card">
+
+                    <!-- IMAGE -->
+
+                    <div class="chef-image-wrapper">
+
+                        {% if chef.name == "Sneha Patil" %}
+
+                            <img
+                                src="{% static 'images/sneha-patil.png' %}"
+                                alt="Sneha Patil"
+                                class="chef-image"
+                            >
+
+                        {% elif chef.name == "Neha Sharma" %}
+
+                            <img
+                                src="{% static 'images/neha-sharma.png' %}"
+                                alt="Neha Sharma"
+                                class="chef-image"
+                            >
+
+                        {% elif chef.name == "Sudha Mohite" %}
+
+                            <img
+                                src="{% static 'images/sudha-mohite.png' %}"
+                                alt="Sudha Mohite"
+                                class="chef-image"
+                            >
+
+                        {% else %}
+
+                            <div class="chef-placeholder">
+
+                                <div class="placeholder-content">
+
+                                    <div class="placeholder-icon">
+                                        👩‍🍳
+                                    </div>
+
+                                    <span>
+                                        Chef photo coming soon
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        <!-- IMAGE OVERLAY -->
+
+                        <div class="image-overlay">
+
+                            <div class="overlay-text">
+                                <span>❤️</span>
+                                Homemade With Love
+                            </div>
+
+                        </div>
+
+
+                        <!-- RATING -->
+
+                        <div class="rating-badge">
+                            ⭐ {{ chef.rating }}
+                        </div>
+
+
+                        <!-- CHEF TAG -->
+
+                        <div class="chef-tag">
+                            HOME CHEF
+                        </div>
+
+                    </div>
+
+
+                    <!-- BODY -->
+
+                    <div class="chef-body">
+
+                        <h3>
+                            {{ chef.name }}
+                        </h3>
+
+                        <div class="speciality">
+                            <span>👨‍🍳</span>
+                            {{ chef.speciality }}
+                        </div>
+
+
+                        <p class="chef-bio">
+
+                            {% if chef.bio %}
+                                {{ chef.bio|truncatewords:22 }}
+                            {% else %}
+                                Delicious homemade food prepared
+                                with love and care.
+                            {% endif %}
+
+                        </p>
+
+
+                        <!-- INFO -->
+
+                        <div class="chef-info">
+
+                            <div class="info-item">
+
+                                <span class="info-icon">
+                                    🍽️
+                                </span>
+
+                                <div>
+                                    <strong>Homemade</strong>
+                                    <small>Dishes</small>
+                                </div>
+
+                            </div>
+
+
+                            <div class="info-divider"></div>
+
+
+                            <div class="info-item">
+
+                                <span class="info-icon">
+                                    ⭐
+                                </span>
+
+                                <div>
+                                    <strong>{{ chef.rating }}</strong>
+                                    <small>Rating</small>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BUTTON -->
+
+                        <a
+                            href="{% url 'chef_profile' chef.id %}"
+                            class="profile-btn"
+                        >
+
+                            <span>
+                                View Chef Profile
+                            </span>
+
+                            <span class="arrow">
+                                →
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            {% empty %}
+
+            <!-- EMPTY -->
+
+            <div class="col-12">
+
+                <div class="empty-chefs">
+
+                    <div class="empty-icon">
+                        👩‍🍳
+                    </div>
+
+                    <h3>
+                        No Chefs Available Yet
+                    </h3>
+
+                    <p>
+                        Our talented home chefs will be joining
+                        KitchenNest soon.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CTA SECTION
+========================================================= -->
+
+<section class="chef-cta">
+
+    <div class="container">
+
+        <div class="cta-box">
+
+            <div class="cta-decoration cta-left">
+                🍃
+            </div>
+
+            <div class="cta-decoration cta-right">
+                🥕
+            </div>
+
+
+            <div class="cta-icon">
+                🍳
+            </div>
+
+            <div class="cta-label">
+                HOMEMADE • FRESH • DELICIOUS
+            </div>
+
+            <h2>
+                Food That Feels
+                <span>Like Home</span>
+            </h2>
+
+            <p>
+                Explore delicious dishes prepared by our talented
+                home chefs and discover the comfort of homemade food.
+            </p>
+
+            <a
+                href="{% url 'discover' %}"
+                class="cta-button"
+            >
+                <span>🍽️</span>
+                Explore Dishes
+                <strong>→</strong>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PAGE CSS
+========================================================= -->
+
+<style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+.chefs-section,
+.chef-cta {
+    background: #fffaf5;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.chefs-hero {
+
+    min-height: 570px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 90px 0;
+
+    background-image:
+        url('{% static "images/chefs-bg.png" %}');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+
+.hero-overlay {
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(10, 14, 12, 0.88),
+            rgba(25, 18, 12, 0.70)
+        );
+}
+
+
+.hero-content {
+
+    position: relative;
+    z-index: 3;
+}
+
+
+.hero-inner {
+
+    max-width: 850px;
+    margin: auto;
+}
+
+
+/* HERO BADGE */
+
+.hero-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 9px 18px;
+
+    margin-bottom: 20px;
+
+    border-radius: 50px;
+
+    background: rgba(249, 115, 22, 0.13);
+
+    border: 1px solid rgba(249, 115, 22, 0.45);
+
+    color: #fb923c;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    backdrop-filter: blur(10px);
+}
+
+
+.hero-badge span {
+    font-size: 18px;
+}
+
+
+/* HERO TITLE */
+
+.chefs-hero h1 {
+
+    color: #ffffff;
+
+    font-size: clamp(44px, 6vw, 72px);
+
+    font-weight: 900;
+
+    line-height: 1.08;
+
+    letter-spacing: -1.5px;
+
+    margin-bottom: 22px;
+
+    text-shadow:
+        0 5px 25px rgba(0,0,0,0.35);
+}
+
+
+.chefs-hero h1 span {
+
+    color: #fb923c;
+
+    display: inline-block;
+}
+
+
+/* HERO DESCRIPTION */
+
+.chefs-hero p {
+
+    color: rgba(255,255,255,0.88);
+
+    font-size: 18px;
+
+    line-height: 1.8;
+
+    max-width: 720px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   HERO FEATURES
+========================================================= */
+
+.hero-features {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: stretch;
+
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin-top: 38px;
+}
+
+
+.hero-feature {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    min-width: 175px;
+
+    padding: 13px 17px;
+
+    border-radius: 16px;
+
+    background:
+        rgba(255,255,255,0.09);
+
+    border:
+        1px solid rgba(255,255,255,0.16);
+
+    backdrop-filter: blur(12px);
+
+    color: white;
+
+    text-align: left;
+
+    transition: all 0.3s ease;
+}
+
+
+.hero-feature:hover {
+
+    transform: translateY(-5px);
+
+    background:
+        rgba(249,115,22,0.18);
+
+    border-color:
+        rgba(249,115,22,0.4);
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.15);
+}
+
+
+.feature-icon {
+
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background:
+        rgba(249,115,22,0.16);
+
+    font-size: 21px;
+}
+
+
+.hero-feature strong {
+
+    display: block;
+
+    font-size: 13px;
+
+    margin-bottom: 2px;
+}
+
+
+.hero-feature small {
+
+    display: block;
+
+    color: rgba(255,255,255,0.60);
+
+    font-size: 10px;
+}
+
+
+/* HERO DECORATIONS */
+
+.hero-decoration {
+
+    position: absolute;
+
+    z-index: 2;
+
+    opacity: 0.18;
+
+    font-size: 80px;
+
+    pointer-events: none;
+}
+
+
+.hero-decoration-one {
+
+    left: 5%;
+
+    top: 18%;
+
+    transform: rotate(-20deg);
+}
+
+
+.hero-decoration-two {
+
+    right: 5%;
+
+    top: 25%;
+
+    transform: rotate(15deg);
+}
+
+
+.hero-decoration-three {
+
+    left: 9%;
+
+    bottom: 8%;
+
+    font-size: 65px;
+}
+
+
+/* =========================================================
+   CHEFS SECTION
+========================================================= */
+
+.chefs-section {
+
+    padding: 90px 0 100px;
+}
+
+
+/* SECTION HEADING */
+
+.section-heading {
+
+    max-width: 720px;
+
+    margin: 0 auto 55px;
+}
+
+
+.section-label {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: #f97316;
+
+    font-size: 12px;
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 13px;
+}
+
+
+.section-label span {
+
+    width: 28px;
+    height: 2px;
+
+    background: #f97316;
+
+    border-radius: 10px;
+}
+
+
+.section-heading h2 {
+
+    color: #172a24;
+
+    font-size: clamp(34px, 5vw, 46px);
+
+    font-weight: 900;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 12px;
+}
+
+
+.section-heading h2 span {
+
+    color: #f97316;
+}
+
+
+.section-heading p {
+
+    color: #6b7280;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   CHEF CARD
+========================================================= */
+
+.chef-card {
+
+    height: 100%;
+
+    background: #ffffff;
+
+    border:
+        1px solid #f0e8df;
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 28px rgba(46,35,25,0.07);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+
+    position: relative;
+}
+
+
+.chef-card:hover {
+
+    transform: translateY(-10px);
+
+    box-shadow:
+        0 25px 55px rgba(46,35,25,0.14);
+}
+
+
+/* =========================================================
+   CHEF IMAGE
+========================================================= */
+
+.chef-image-wrapper {
+
+    height: 315px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff1e6,
+            #f8fafc
+        );
+}
+
+
+.chef-image {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    display: block;
+
+    transition:
+        transform 0.6s ease;
+}
+
+
+.chef-card:hover .chef-image {
+
+    transform: scale(1.08);
+}
+
+
+/* IMAGE OVERLAY */
+
+.image-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    padding: 18px;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,0.50),
+            transparent 45%
+        );
+
+    opacity: 0;
+
+    transition: opacity 0.35s ease;
+}
+
+
+.chef-card:hover .image-overlay {
+
+    opacity: 1;
+}
+
+
+.overlay-text {
+
+    color: white;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+}
+
+
+/* =========================================================
+   PLACEHOLDER
+========================================================= */
+
+.chef-placeholder {
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #fff7ed,
+            #f3f4f6
+        );
+
+    color: #9ca3af;
+}
+
+
+.placeholder-icon {
+
+    font-size: 85px;
+
+    margin-bottom: 8px;
+}
+
+
+.placeholder-content span {
+
+    display: block;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   RATING
+========================================================= */
+
+.rating-badge {
+
+    position: absolute;
+
+    top: 15px;
+    right: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 4px;
+
+    padding: 8px 13px;
+
+    border-radius: 50px;
+
+    background:
+        rgba(255,255,255,0.95);
+
+    color: #292524;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    box-shadow:
+        0 6px 18px rgba(0,0,0,0.18);
+
+    backdrop-filter: blur(8px);
+}
+
+
+/* CHEF TAG */
+
+.chef-tag {
+
+    position: absolute;
+
+    left: 15px;
+    top: 15px;
+
+    padding: 7px 11px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(249,115,22,0.92);
+
+    color: white;
+
+    font-size: 9px;
+
+    font-weight: 900;
+
+    letter-spacing: 1.5px;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,0.12);
+}
+
+
+/* =========================================================
+   CHEF BODY
+========================================================= */
+
+.chef-body {
+
+    padding: 25px 23px 23px;
+
+    text-align: center;
+}
+
+
+.chef-body h3 {
+
+    color: #172a24;
+
+    font-size: 24px;
+
+    font-weight: 900;
+
+    margin-bottom: 7px;
+}
+
+
+/* SPECIALITY */
+
+.speciality {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    color: #ea580c;
+
+    background: #fff7ed;
+
+    border-radius: 30px;
+
+    padding: 6px 11px;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    margin-bottom: 15px;
+}
+
+
+/* BIO */
+
+.chef-bio {
+
+    color: #6b7280;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    min-height: 70px;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   CHEF INFO
+========================================================= */
+
+.chef-info {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 18px;
+
+    padding: 13px;
+
+    margin-bottom: 19px;
+
+    background: #fffaf5;
+
+    border:
+        1px solid #f5e9dc;
+
+    border-radius: 14px;
+}
+
+
+.info-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    text-align: left;
+}
+
+
+.info-icon {
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #fff1e6;
+
+    font-size: 16px;
+}
+
+
+.info-item strong {
+
+    display: block;
+
+    color: #292524;
+
+    font-size: 12px;
+}
+
+
+.info-item small {
+
+    display: block;
+
+    color: #9ca3af;
+
+    font-size: 10px;
+
+    margin-top: 2px;
+}
+
+
+.info-divider {
+
+    width: 1px;
+
+    height: 30px;
+
+    background: #eadfd5;
+}
+
+
+/* =========================================================
+   PROFILE BUTTON
+========================================================= */
+
+.profile-btn {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    width: 100%;
+
+    padding: 13px 16px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f97316,
+            #ea580c
+        );
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    box-shadow:
+        0 7px 18px rgba(249,115,22,0.22);
+
+    transition:
+        all 0.25s ease;
+}
+
+
+.profile-btn:hover {
+
+    color: white;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(249,115,22,0.32);
+}
+
+
+.profile-btn .arrow {
+
+    font-size: 20px;
+
+    transition:
+        transform 0.25s ease;
+}
+
+
+.profile-btn:hover .arrow {
+
+    transform: translateX(5px);
+}
+
+
+/* =========================================================
+   EMPTY CHEFS
+========================================================= */
+
+.empty-chefs {
+
+    background: white;
+
+    text-align: center;
+
+    padding: 80px 20px;
+
+    border-radius: 24px;
+
+    border:
+        1px solid #f0e8df;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.06);
+}
+
+
+.empty-icon {
+
+    font-size: 75px;
+
+    margin-bottom: 15px;
+}
+
+
+.empty-chefs h3 {
+
+    color: #172a24;
+
+    font-weight: 900;
+
+    margin-bottom: 8px;
+}
+
+
+.empty-chefs p {
+
+    color: #6b7280;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.chef-cta {
+
+    padding: 0 0 90px;
+}
+
+
+.cta-box {
+
+    position: relative;
+
+    overflow: hidden;
+
+    text-align: center;
+
+    padding: 70px 25px;
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff1e6,
+            #ffffff
+        );
+
+    border:
+        1px solid #f2e1d3;
+
+    box-shadow:
+        0 15px 40px rgba(46,35,25,0.08);
+}
+
+
+/* CTA DECORATIONS */
+
+.cta-decoration {
+
+    position: absolute;
+
+    font-size: 80px;
+
+    opacity: 0.10;
+
+    pointer-events: none;
+}
+
+
+.cta-left {
+
+    left: -10px;
+    top: -10px;
+
+    transform: rotate(-20deg);
+}
+
+
+.cta-right {
+
+    right: -10px;
+    bottom: -15px;
+
+    transform: rotate(20deg);
+}
+
+
+/* CTA ICON */
+
+.cta-icon {
+
+    position: relative;
+    z-index: 2;
+
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 15px;
+
+    border-radius: 22px;
+
+    background: white;
+
+    font-size: 36px;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.08);
+}
+
+
+.cta-label {
+
+    position: relative;
+    z-index: 2;
+
+    color: #f97316;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 12px;
+}
+
+
+.cta-box h2 {
+
+    position: relative;
+    z-index: 2;
+
+    color: #172a24;
+
+    font-size: clamp(30px, 5vw, 42px);
+
+    font-weight: 900;
+
+    margin-bottom: 13px;
+}
+
+
+.cta-box h2 span {
+
+    color: #f97316;
+}
+
+
+.cta-box p {
+
+    position: relative;
+    z-index: 2;
+
+    max-width: 650px;
+
+    margin: 0 auto 28px;
+
+    color: #6b7280;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+}
+
+
+/* CTA BUTTON */
+
+.cta-button {
+
+    position: relative;
+    z-index: 2;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 13px 23px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f97316,
+            #ea580c
+        );
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    box-shadow:
+        0 8px 22px rgba(249,115,22,0.25);
+
+    transition:
+        all 0.25s ease;
+}
+
+
+.cta-button strong {
+
+    font-size: 19px;
+
+    transition:
+        transform 0.25s ease;
+}
+
+
+.cta-button:hover {
+
+    color: white;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 30px rgba(249,115,22,0.34);
+}
+
+
+.cta-button:hover strong {
+
+    transform: translateX(4px);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .chefs-hero {
+
+        min-height: 560px;
+
+        padding: 70px 15px;
+
+        background-position: center;
+    }
+
+
+    .chefs-hero h1 {
+
+        font-size: 40px;
+
+        letter-spacing: -0.8px;
+    }
+
+
+    .chefs-hero p {
+
+        font-size: 15px;
+
+        line-height: 1.7;
+    }
+
+
+    .hero-features {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        max-width: 300px;
+
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+
+    .hero-feature {
+
+        min-width: auto;
+    }
+
+
+    .hero-decoration {
+
+        font-size: 50px;
+    }
+
+
+    .chefs-section {
+
+        padding: 65px 0 75px;
+    }
+
+
+    .section-heading {
+
+        margin-bottom: 38px;
+    }
+
+
+    .section-heading h2 {
+
+        font-size: 33px;
+    }
+
+
+    .section-heading p {
+
+        font-size: 14px;
+    }
+
+
+    .chef-image-wrapper {
+
+        height: 280px;
+    }
+
+
+    .chef-body {
+
+        padding: 22px 18px;
+    }
+
+
+    .chef-info {
+
+        gap: 12px;
+    }
+
+
+    .cta-box {
+
+        padding: 55px 20px;
+    }
+
+
+    .cta-box h2 {
+
+        font-size: 29px;
+    }
+
+
+    .cta-box p {
+
+        font-size: 14px;
+    }
+
+
+    .cta-decoration {
+
+        font-size: 55px;
+    }
+
+}
+
+
+@media (max-width: 380px) {
+
+    .chefs-hero h1 {
+
+        font-size: 34px;
+    }
+
+
+    .hero-badge {
+
+        font-size: 10px;
+
+        letter-spacing: 2px;
+    }
+
+
+    .chef-image-wrapper {
+
+        height: 250px;
+    }
+
+
+    .chef-info {
+
+        gap: 8px;
+
+        padding: 10px;
+    }
+
+}
+
+</style>
+
+{% endblock %}

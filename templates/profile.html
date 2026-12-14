@@ -1,0 +1,1062 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Profile - KitchenNest{% endblock %}
+
+{% block content %}
+
+<style>
+    /* =====================================================
+       KITCHENNEST PROFILE PAGE
+       ===================================================== */
+
+    .profile-page {
+        min-height: 100vh;
+        background: #fffaf5;
+        padding-bottom: 90px;
+        overflow: hidden;
+    }
+
+    /* =====================================================
+       HERO
+       ===================================================== */
+
+    .profile-hero {
+        min-height: 380px;
+        position: relative;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        text-align: center;
+        color: white;
+
+        overflow: hidden;
+
+        background:
+            linear-gradient(
+                135deg,
+                rgba(35, 18, 8, 0.84),
+                rgba(112, 46, 10, 0.62)
+            ),
+            url('{% static "images/profile-bg.png" %}');
+
+        background-size: cover;
+        background-position: center;
+    }
+
+    .profile-hero::before {
+        content: "";
+
+        position: absolute;
+
+        width: 280px;
+        height: 280px;
+
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+
+        top: -140px;
+        left: -80px;
+    }
+
+    .profile-hero::after {
+        content: "";
+
+        position: absolute;
+
+        width: 350px;
+        height: 350px;
+
+        border: 2px solid rgba(255, 255, 255, 0.10);
+        border-radius: 50%;
+
+        right: -160px;
+        bottom: -200px;
+    }
+
+    .profile-hero-content {
+        position: relative;
+        z-index: 2;
+
+        max-width: 800px;
+        padding: 50px 20px;
+    }
+
+    .profile-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+
+        padding: 8px 17px;
+
+        border-radius: 50px;
+
+        background: rgba(255, 255, 255, 0.13);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+
+        backdrop-filter: blur(8px);
+
+        font-size: 12px;
+        font-weight: 800;
+
+        text-transform: uppercase;
+        letter-spacing: 1.4px;
+
+        margin-bottom: 18px;
+    }
+
+    .profile-hero-content h1 {
+        font-size: 50px;
+        font-weight: 900;
+        line-height: 1.1;
+
+        margin: 0 0 15px;
+
+        text-shadow:
+            0 5px 25px rgba(0, 0, 0, 0.28);
+    }
+
+    .profile-hero-content p {
+        margin: 0;
+
+        color: #fff6ee;
+
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    /* =====================================================
+       MAIN CONTENT
+       ===================================================== */
+
+    .profile-content {
+        margin-top: -45px;
+
+        position: relative;
+        z-index: 5;
+    }
+
+    .profile-main-card {
+        background: #ffffff;
+
+        border: 1px solid #f2e4d8;
+
+        border-radius: 25px;
+
+        box-shadow:
+            0 15px 45px rgba(70, 35, 12, 0.10);
+
+        overflow: hidden;
+    }
+
+    .profile-card-body {
+        padding: 34px;
+    }
+
+    /* =====================================================
+       PROFILE HEADER
+       ===================================================== */
+
+    .account-header {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+
+        padding-bottom: 25px;
+        margin-bottom: 25px;
+
+        border-bottom: 1px solid #f3e8df;
+    }
+
+    .profile-avatar {
+        width: 70px;
+        height: 70px;
+
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 50%;
+
+        background:
+            linear-gradient(
+                135deg,
+                #fed7aa,
+                #fb923c
+            );
+
+        color: white;
+
+        font-size: 31px;
+
+        box-shadow:
+            0 8px 20px rgba(234, 88, 12, 0.20);
+    }
+
+    .account-header h2 {
+        color: #28180e;
+
+        font-size: 25px;
+        font-weight: 900;
+
+        margin: 0 0 5px;
+    }
+
+    .account-header p {
+        color: #857a72;
+
+        font-size: 14px;
+
+        margin: 0;
+    }
+
+    /* =====================================================
+       CARD TITLE
+       ===================================================== */
+
+    .profile-card-title {
+        color: #28180e;
+
+        font-size: 25px;
+        font-weight: 900;
+
+        margin-bottom: 25px;
+    }
+
+    /* =====================================================
+       INFORMATION BOX
+       ===================================================== */
+
+    .profile-info {
+        position: relative;
+
+        display: flex;
+        align-items: center;
+        gap: 15px;
+
+        padding: 17px 18px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #fffaf5,
+                #fff7f0
+            );
+
+        border: 1px solid #f4e7dc;
+
+        border-radius: 14px;
+
+        margin-bottom: 14px;
+
+        transition: all 0.3s ease;
+    }
+
+    .profile-info:hover {
+        transform: translateX(4px);
+
+        border-color: #ffd2b0;
+
+        box-shadow:
+            0 7px 18px rgba(78, 40, 15, 0.06);
+    }
+
+    .profile-info-icon {
+        width: 43px;
+        height: 43px;
+
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #fff0e3;
+
+        border-radius: 12px;
+
+        font-size: 20px;
+    }
+
+    .profile-info-content {
+        min-width: 0;
+    }
+
+    .profile-info-label {
+        color: #8c827a;
+
+        font-size: 12px;
+        font-weight: 700;
+
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+
+        margin: 0 0 4px;
+    }
+
+    .profile-info-value {
+        color: #28180e;
+
+        font-size: 16px;
+        font-weight: 800;
+
+        margin: 0;
+
+        word-break: break-word;
+    }
+
+    .profile-info-value.order-count {
+        color: #ea580c;
+    }
+
+    .email-not-added {
+        color: #999 !important;
+        font-weight: 600 !important;
+    }
+
+    /* =====================================================
+       WELCOME CARD
+       ===================================================== */
+
+    .welcome-card {
+        height: 100%;
+
+        position: relative;
+        overflow: hidden;
+
+        background:
+            linear-gradient(
+                145deg,
+                #fff1e5,
+                #fffaf5
+            );
+
+        border: 1px solid #f3dfcf;
+
+        border-radius: 25px;
+
+        box-shadow:
+            0 15px 45px rgba(70, 35, 12, 0.08);
+    }
+
+    .welcome-card::before {
+        content: "";
+
+        position: absolute;
+
+        width: 180px;
+        height: 180px;
+
+        border-radius: 50%;
+
+        background: rgba(251, 146, 60, 0.12);
+
+        top: -90px;
+        right: -70px;
+    }
+
+    .welcome-card::after {
+        content: "";
+
+        position: absolute;
+
+        width: 150px;
+        height: 150px;
+
+        border-radius: 50%;
+
+        background: rgba(255, 255, 255, 0.7);
+
+        bottom: -85px;
+        left: -60px;
+    }
+
+    .welcome-card-body {
+        position: relative;
+        z-index: 2;
+
+        height: 100%;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        text-align: center;
+
+        padding: 38px 30px;
+    }
+
+    .welcome-icon {
+        width: 95px;
+        height: 95px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: white;
+
+        border-radius: 50%;
+
+        font-size: 45px;
+
+        margin-bottom: 18px;
+
+        box-shadow:
+            0 10px 28px rgba(70, 35, 12, 0.10);
+    }
+
+    .welcome-title {
+        color: #28180e;
+
+        font-size: 25px;
+        font-weight: 900;
+
+        margin: 0 0 10px;
+    }
+
+    .welcome-text {
+        max-width: 360px;
+
+        color: #776c64;
+
+        font-size: 15px;
+        line-height: 1.7;
+
+        margin: 0 0 25px;
+    }
+
+    /* =====================================================
+       BUTTONS
+       ===================================================== */
+
+    .profile-actions {
+        width: 100%;
+        max-width: 330px;
+    }
+
+    .profile-btn-primary,
+    .profile-btn-outline {
+        width: 100%;
+
+        min-height: 48px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        border-radius: 12px;
+
+        padding: 12px 18px;
+
+        font-size: 14px;
+        font-weight: 800;
+
+        text-decoration: none;
+
+        transition: all 0.3s ease;
+    }
+
+    .profile-btn-primary {
+        background:
+            linear-gradient(
+                135deg,
+                #fb923c,
+                #ea580c
+            );
+
+        border: 1px solid #ea580c;
+
+        color: white;
+
+        box-shadow:
+            0 8px 20px rgba(234, 88, 12, 0.20);
+    }
+
+    .profile-btn-primary:hover {
+        color: white;
+
+        transform: translateY(-3px);
+
+        box-shadow:
+            0 12px 26px rgba(234, 88, 12, 0.28);
+    }
+
+    .profile-btn-outline {
+        background: white;
+
+        border: 1px solid #f97316;
+
+        color: #ea580c;
+    }
+
+    .profile-btn-outline:hover {
+        background: #f97316;
+        color: white;
+
+        transform: translateY(-3px);
+    }
+
+    /* =====================================================
+       QUICK STATS
+       ===================================================== */
+
+    .profile-stats {
+        margin-top: 25px;
+    }
+
+    .profile-stat-card {
+        height: 100%;
+
+        padding: 20px;
+
+        background: white;
+
+        border: 1px solid #f2e4d8;
+
+        border-radius: 18px;
+
+        text-align: center;
+
+        box-shadow:
+            0 7px 25px rgba(70, 35, 12, 0.06);
+
+        transition: 0.3s ease;
+    }
+
+    .profile-stat-card:hover {
+        transform: translateY(-5px);
+
+        box-shadow:
+            0 12px 30px rgba(70, 35, 12, 0.09);
+    }
+
+    .profile-stat-icon {
+        font-size: 27px;
+        margin-bottom: 8px;
+    }
+
+    .profile-stat-number {
+        color: #ea580c;
+
+        font-size: 23px;
+        font-weight: 900;
+
+        margin-bottom: 3px;
+    }
+
+    .profile-stat-label {
+        color: #827870;
+
+        font-size: 12px;
+        font-weight: 700;
+
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+
+        margin: 0;
+    }
+
+    /* =====================================================
+       BOTTOM CTA
+       ===================================================== */
+
+    .profile-bottom-cta {
+        margin-top: 50px;
+
+        padding: 40px 30px;
+
+        border-radius: 23px;
+
+        text-align: center;
+
+        background:
+            linear-gradient(
+                135deg,
+                #fff0e3,
+                #fff8f2
+            );
+
+        border: 1px solid #f4dfcf;
+    }
+
+    .profile-bottom-cta h3 {
+        color: #28180e;
+
+        font-size: 25px;
+        font-weight: 900;
+
+        margin-bottom: 8px;
+    }
+
+    .profile-bottom-cta p {
+        color: #786e67;
+
+        margin-bottom: 20px;
+    }
+
+    .profile-bottom-cta a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        padding: 12px 22px;
+
+        border-radius: 11px;
+
+        background: #f97316;
+        color: white;
+
+        text-decoration: none;
+
+        font-size: 14px;
+        font-weight: 800;
+
+        transition: 0.3s ease;
+    }
+
+    .profile-bottom-cta a:hover {
+        background: #ea580c;
+        color: white;
+
+        transform: translateY(-2px);
+    }
+
+    /* =====================================================
+       ANIMATION
+       ===================================================== */
+
+    @keyframes profileFadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .profile-main-card,
+    .welcome-card,
+    .profile-stat-card {
+        animation: profileFadeUp 0.55s ease both;
+    }
+
+    /* =====================================================
+       RESPONSIVE
+       ===================================================== */
+
+    @media (max-width: 991px) {
+
+        .profile-hero {
+            min-height: 330px;
+        }
+
+        .profile-hero-content h1 {
+            font-size: 42px;
+        }
+
+        .profile-content {
+            margin-top: -30px;
+        }
+
+        .welcome-card {
+            min-height: 400px;
+        }
+    }
+
+    @media (max-width: 768px) {
+
+        .profile-page {
+            padding-bottom: 60px;
+        }
+
+        .profile-hero {
+            min-height: 290px;
+        }
+
+        .profile-hero-content {
+            padding: 40px 18px;
+        }
+
+        .profile-hero-content h1 {
+            font-size: 35px;
+        }
+
+        .profile-hero-content p {
+            font-size: 15px;
+        }
+
+        .profile-content {
+            margin-top: -20px;
+        }
+
+        .profile-card-body {
+            padding: 25px 20px;
+        }
+
+        .account-header {
+            align-items: flex-start;
+        }
+
+        .account-header h2 {
+            font-size: 22px;
+        }
+
+        .profile-card-title {
+            font-size: 22px;
+        }
+
+        .welcome-card-body {
+            padding: 35px 22px;
+        }
+
+        .profile-bottom-cta {
+            margin-top: 35px;
+            padding: 30px 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+
+        .profile-hero-content h1 {
+            font-size: 30px;
+        }
+
+        .profile-badge {
+            font-size: 10px;
+            padding: 7px 12px;
+        }
+
+        .profile-info {
+            align-items: flex-start;
+        }
+
+        .profile-info-icon {
+            width: 39px;
+            height: 39px;
+            font-size: 17px;
+        }
+
+        .profile-info-value {
+            font-size: 14px;
+        }
+
+        .welcome-icon {
+            width: 82px;
+            height: 82px;
+            font-size: 38px;
+        }
+
+        .welcome-title {
+            font-size: 22px;
+        }
+    }
+</style>
+
+
+<div class="profile-page">
+
+    <!-- =================================================
+         HERO
+         ================================================= -->
+
+    <section class="profile-hero">
+
+        <div class="profile-hero-content">
+
+            <div class="profile-badge">
+                👤 KitchenNest Account
+            </div>
+
+            <h1>
+                My Profile
+            </h1>
+
+            <p>
+                Manage your account and keep track of your
+                homemade food journey with KitchenNest.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         PROFILE CONTENT
+         ================================================= -->
+
+    <section class="profile-content">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+
+                <!-- =========================================
+                     ACCOUNT INFORMATION
+                     ========================================= -->
+
+                <div class="col-lg-7">
+
+                    <div class="profile-main-card">
+
+                        <div class="profile-card-body">
+
+                            <!-- ACCOUNT HEADER -->
+
+                            <div class="account-header">
+
+                                <div class="profile-avatar">
+                                    👤
+                                </div>
+
+                                <div>
+
+                                    <h2>
+                                        {{ user.username }}
+                                    </h2>
+
+                                    <p>
+                                        KitchenNest Member
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <h4 class="profile-card-title">
+                                Account Information
+                            </h4>
+
+
+                            <!-- USERNAME -->
+
+                            <div class="profile-info">
+
+                                <div class="profile-info-icon">
+                                    👤
+                                </div>
+
+                                <div class="profile-info-content">
+
+                                    <p class="profile-info-label">
+                                        Username
+                                    </p>
+
+                                    <p class="profile-info-value">
+                                        {{ user.username }}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- EMAIL -->
+
+                            <div class="profile-info">
+
+                                <div class="profile-info-icon">
+                                    ✉️
+                                </div>
+
+                                <div class="profile-info-content">
+
+                                    <p class="profile-info-label">
+                                        Email Address
+                                    </p>
+
+                                    {% if user.email %}
+
+                                        <p class="profile-info-value">
+                                            {{ user.email }}
+                                        </p>
+
+                                    {% else %}
+
+                                        <p class="profile-info-value email-not-added">
+                                            Email not added
+                                        </p>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- TOTAL ORDERS -->
+
+                            <div class="profile-info mb-0">
+
+                                <div class="profile-info-icon">
+                                    📦
+                                </div>
+
+                                <div class="profile-info-content">
+
+                                    <p class="profile-info-label">
+                                        Total Orders
+                                    </p>
+
+                                    <p class="profile-info-value order-count">
+                                        {{ total_orders }}
+                                        Order{{ total_orders|pluralize }}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUICK STATS -->
+
+                    <div class="row g-3 profile-stats">
+
+                        <div class="col-md-6">
+
+                            <div class="profile-stat-card">
+
+                                <div class="profile-stat-icon">
+                                    🍽️
+                                </div>
+
+                                <div class="profile-stat-number">
+                                    {{ total_orders }}
+                                </div>
+
+                                <p class="profile-stat-label">
+                                    Orders Placed
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="profile-stat-card">
+
+                                <div class="profile-stat-icon">
+                                    ❤️
+                                </div>
+
+                                <div class="profile-stat-number">
+                                    KitchenNest
+                                </div>
+
+                                <p class="profile-stat-label">
+                                    Homemade Food
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================================
+                     WELCOME CARD
+                     ========================================= -->
+
+                <div class="col-lg-5">
+
+                    <div class="welcome-card">
+
+                        <div class="welcome-card-body">
+
+                            <div class="welcome-icon">
+                                🍳
+                            </div>
+
+                            <h4 class="welcome-title">
+                                Welcome, {{ user.username }}! 👋
+                            </h4>
+
+                            <p class="welcome-text">
+                                Discover delicious homemade food
+                                prepared with love by talented
+                                home chefs on KitchenNest.
+                            </p>
+
+
+                            <div class="profile-actions">
+
+                                <!-- EXPLORE -->
+
+                                <a
+                                    href="{% url 'discover' %}"
+                                    class="profile-btn-primary mb-2"
+                                >
+                                    🍽️ Explore Dishes
+                                </a>
+
+
+                                <!-- ORDERS -->
+
+                                <a
+                                    href="{% url 'orders' %}"
+                                    class="profile-btn-outline"
+                                >
+                                    📦 View My Orders
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 BOTTOM CTA
+                 ================================================= -->
+
+            <div class="profile-bottom-cta">
+
+                <h3>
+                    Ready for Your Next Homemade Meal? 😋
+                </h3>
+
+                <p>
+                    Explore fresh, delicious dishes prepared by
+                    passionate home chefs near you.
+                </p>
+
+                <a href="{% url 'discover' %}">
+                    🍴 Discover Homemade Food
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
