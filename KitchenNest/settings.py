@@ -1,18 +1,12 @@
 
-from pathlib import Path
 import os
+import dj_database_url
+from pathlib import Path
 
-# ============================================================
 # BASE DIRECTORY
-# ============================================================
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
-# ============================================================
 # SECURITY
-# ============================================================
-
 SECRET_KEY = os.environ.get(
     'SECRET_KEY',
     'django-insecure-local-development-only'
@@ -26,15 +20,9 @@ ALLOWED_HOSTS = [
 ]
 
 if os.environ.get('RENDER_EXTERNAL_HOSTNAME'):
-    ALLOWED_HOSTS.append(
-        os.environ.get('RENDER_EXTERNAL_HOSTNAME')
-    )
+    ALLOWED_HOSTS.append(os.environ.get('RENDER_EXTERNAL_HOSTNAME'))
 
-
-# ============================================================
 # APPLICATIONS
-# ============================================================
-
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -45,11 +33,7 @@ INSTALLED_APPS = [
     'core',
 ]
 
-
-# ============================================================
 # MIDDLEWARE
-# ============================================================
-
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
@@ -61,18 +45,10 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-
-# ============================================================
 # URL CONFIGURATION
-# ============================================================
-
 ROOT_URLCONF = 'KitchenNest.urls'
 
-
-# ============================================================
 # TEMPLATES
-# ============================================================
-
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -88,30 +64,29 @@ TEMPLATES = [
     },
 ]
 
-
-# ============================================================
 # WSGI
-# ============================================================
-
 WSGI_APPLICATION = 'KitchenNest.wsgi.application'
 
-
-# ============================================================
 # DATABASE
-# ============================================================
+DATABASE_URL = os.environ.get('DATABASE_URL')
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+if DATABASE_URL:
+    DATABASES = {
+        'default': dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=600,
+            ssl_require=not DEBUG,
+        )
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
-
-# ============================================================
 # PASSWORD VALIDATION
-# ============================================================
-
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -127,27 +102,17 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
-# ============================================================
 # INTERNATIONALIZATION
-# ============================================================
-
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'Asia/Kolkata'
 USE_I18N = True
 USE_TZ = True
 
-
-# ============================================================
 # STATIC FILES
-# ============================================================
-
 STATIC_URL = '/static/'
-
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
-
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STORAGES = {
@@ -159,50 +124,27 @@ STORAGES = {
     },
 }
 
-
-# ============================================================
 # MEDIA FILES
-# ============================================================
-
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-
-# ============================================================
 # EMAIL
-# ============================================================
-
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
-
-# ============================================================
 # DEFAULT PRIMARY KEY
-# ============================================================
-
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-
-# ============================================================
 # LOGIN SETTINGS
-# ============================================================
-
 LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/'
 
-
-# ============================================================
-# COOKIE SETTINGS
-# ============================================================
-
+# COOKIE AND HTTPS SETTINGS
 CSRF_COOKIE_SECURE = not DEBUG
 SESSION_COOKIE_SECURE = not DEBUG
-
-# Render HTTPS support
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 if not DEBUG:
     SECURE_SSL_REDIRECT = True
-
     CSRF_TRUSTED_ORIGINS = [
         f"https://{os.environ['RENDER_EXTERNAL_HOSTNAME']}"
     ] if os.environ.get('RENDER_EXTERNAL_HOSTNAME') else []
