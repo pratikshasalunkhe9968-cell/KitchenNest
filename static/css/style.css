@@ -1,0 +1,41 @@
+/* KitchenNest Main Styles */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fffaf5;
+    color: #333;
+}
+
+/* Navbar */
+
+.navbar-brand {
+    color: #f97316 !important;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    margin-left: 10px;
+}
+
+.nav-link:hover {
+    color: #f97316 !important;
+}
+
+/* Footer */
+
+footer {
+    margin-top: 80px;
+}
+
+/* Buttons */
+
+.btn-primary {
+    background-color: #f97316;
+    border-color: #f97316;
+}
+
+.btn-primary:hover {
+    background-color: #ea580c;
+    border-color: #ea580c;
+}
