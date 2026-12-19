@@ -1051,135 +1051,217 @@
 </section>
 
 
-<!-- =========================================================
-     MENU
-========================================================= -->
-
+```html
+<!-- MENU SECTION -->
 <section class="menu-section">
-
     <div class="container">
 
-
         <div class="section-heading text-center">
-
-            <div class="section-label">
-                OUR MENU
-            </div>
-
-            <h2>
-                Fresh From Our Home Chefs
-            </h2>
-
+            <div class="section-label">OUR MENU</div>
+            <h2>Fresh From Our Home Chefs</h2>
             <p>
                 Discover delicious homemade dishes prepared with
                 fresh ingredients and lots of love.
             </p>
-
         </div>
 
-
-        <div
-            class="row g-4"
-            id="dishContainer"
-        >
+        <div class="row g-4" id="dishContainer">
 
             {% for dish in dishes %}
 
             <div
                 class="col-md-6 col-lg-4 dish-item"
-                data-category="{{ dish.category.name }}"
-                data-search="{{ dish.name }} {{ dish.category.name }} {{ dish.chef.name }}"
+                data-category="{{ dish.category.name|default:'' }}"
+                data-search="{{ dish.name }} {{ dish.category.name|default:'' }} {{ dish.chef.name|default:'' }}"
             >
 
                 <div class="dish-card">
 
-
-                    <!-- IMAGE -->
-
+                    <!-- DISH IMAGE -->
                     <div class="dish-image-wrapper">
 
                         {% if dish.name == "Paneer Thali" %}
-
-                            <img
-                                src="{% static 'images/PaneerThali.png' %}"
-                                alt="Paneer Thali"
-                                class="dish-image"
-                            >
+                            <img src="{% static 'images/PaneerThali.png' %}"
+                                 alt="Paneer Thali" class="dish-image">
 
                         {% elif dish.name == "Masala Dosa" %}
-
-                            <img
-                                src="{% static 'images/MasalaDosa.png' %}"
-                                alt="Masala Dosa"
-                                class="dish-image"
-                            >
+                            <img src="{% static 'images/MasalaDosa.png' %}"
+                                 alt="Masala Dosa" class="dish-image">
 
                         {% elif dish.name == "Gulab Jamun" %}
-
-                            <img
-                                src="{% static 'images/GulabJamun.png' %}"
-                                alt="Gulab Jamun"
-                                class="dish-image"
-                            >
+                            <img src="{% static 'images/GulabJamun.png' %}"
+                                 alt="Gulab Jamun" class="dish-image">
 
                         {% elif dish.name == "Puran Poli" %}
-
-                            <img
-                                src="{% static 'images/PuranPoli.png' %}"
-                                alt="Puran Poli"
-                                class="dish-image"
-                            >
+                            <img src="{% static 'images/PuranPoli.png' %}"
+                                 alt="Puran Poli" class="dish-image">
 
                         {% elif dish.name == "MisalPav" %}
-
-                            <img
-                                src="{% static 'images/MisalPav.png' %}"
-                                alt="Misal Pav"
-                                class="dish-image"
-                            >
+                            <img src="{% static 'images/MisalPav.png' %}"
+                                 alt="Misal Pav" class="dish-image">
 
                         {% elif dish.image %}
-
-                            <img
-                                src="{{ dish.image.url }}"
-                                alt="{{ dish.name }}"
-                                class="dish-image"
-                            >
+                            <img src="{{ dish.image.url }}"
+                                 alt="{{ dish.name }}" class="dish-image">
 
                         {% else %}
-
-                            <div class="no-image">
-                                🍽️
-                            </div>
-
+                            <div class="no-image">🍽️</div>
                         {% endif %}
 
-
-                        <!-- CATEGORY -->
-
                         <span class="dish-category">
-                            {{ dish.category.name }}
+                            {{ dish.category.name|default:"Homemade" }}
                         </span>
 
-
-                        <!-- FAVORITE -->
-
                         {% if user.is_authenticated %}
-
-                            <a
-                                href="{% url 'toggle_favorite' dish.id %}"
-                                class="favorite-button"
-                                title="Add to Favorites"
-                            >
+                            <a href="{% url 'toggle_favorite' dish.id %}"
+                               class="favorite-button"
+                               title="Add to Favorites">
                                 ❤️
                             </a>
-
                         {% endif %}
 
                     </div>
 
+                    <!-- DISH DETAILS -->
+                    <div class="dish-body">
 
-                    <!-- BODY -->
+                        <h3 class="dish-name">{{ dish.name }}</h3>
+
+                        <p class="dish-description">
+                            {{ dish.description|truncatewords:18 }}
+                        </p>
+
+                        <div class="chef-name">
+                            <span>👨‍🍳</span>
+                            <span>
+                                Chef: {{ dish.chef.name|default:"Home Chef" }}
+                            </span>
+                        </div>
+
+                        <div class="dish-info">
+                            <div class="dish-price">
+                                ₹{{ dish.price }}
+                            </div>
+
+                            {% if dish.availability %}
+                                <span class="available-badge">
+                                    ● Available
+                                </span>
+                            {% else %}
+                                <span class="unavailable-badge">
+                                    ● Not Available
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <!-- ACTION BUTTONS -->
+                        <div class="dish-actions">
+
+                            {% if user.is_authenticated %}
+
+                                {% if dish.availability %}
+                                    <a href="{% url 'add_to_cart' dish.id %}"
+                                       class="add-cart-btn">
+                                        🛒 Add to Cart
+                                    </a>
+                                {% else %}
+                                    <button type="button"
+                                            class="add-cart-btn disabled"
+                                            disabled>
+                                        Not Available
+                                    </button>
+                                {% endif %}
+
+                                <a href="{% url 'toggle_favorite' dish.id %}"
+                                   class="outline-btn">
+                                    ❤️ Favorite
+                                </a>
+
+                                <a href="{% url 'add_review' dish.id %}"
+                                   class="outline-btn">
+                                    ⭐ Review
+                                </a>
+
+                            {% else %}
+
+                                <a href="{% url 'login' %}"
+                                   class="add-cart-btn login-btn">
+                                    🔐 Login to Add
+                                </a>
+
+                            {% endif %}
+
+                        </div>
+
+                        <!-- CUSTOMER REVIEWS -->
+                        {% with reviews=dish.review_set.all %}
+
+                            {% if reviews %}
+                                <div class="reviews-box">
+
+                                    <div class="reviews-title">
+                                        ⭐ Customer Reviews
+                                    </div>
+
+                                    {% for review in reviews|slice:":2" %}
+                                        <div class="review-item">
+
+                                            <div class="review-top">
+                                                <strong>
+                                                    👤 {{ review.customer.username }}
+                                                </strong>
+
+                                                <span class="review-stars">
+                                                    {% if review.rating == 5 %}
+                                                        ⭐⭐⭐⭐⭐
+                                                    {% elif review.rating == 4 %}
+                                                        ⭐⭐⭐⭐
+                                                    {% elif review.rating == 3 %}
+                                                        ⭐⭐⭐
+                                                    {% elif review.rating == 2 %}
+                                                        ⭐⭐
+                                                    {% else %}
+                                                        ⭐
+                                                    {% endif %}
+                                                </span>
+                                            </div>
+
+                                            <p>{{ review.comment }}</p>
+
+                                        </div>
+                                    {% endfor %}
+
+                                </div>
+                            {% endif %}
+
+                        {% endwith %}
+
+                    </div>
+                </div>
+            </div>
+
+            {% empty %}
+
+            <!-- EMPTY STATE -->
+            <div class="col-12">
+                <div class="empty-dishes">
+                    <div class="empty-icon">🍽️</div>
+
+                    <h3>No Dishes Available</h3>
+
+                    <p>
+                        Our home chefs are preparing something delicious.
+                        Please check back soon!
+                    </p>
+                </div>
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+```                    <!-- BODY -->
 
                     <div class="dish-body">
 

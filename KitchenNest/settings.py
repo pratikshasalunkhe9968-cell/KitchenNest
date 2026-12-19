@@ -202,31 +202,32 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/'
 
-
 # ============================================================
 # COOKIE AND HTTPS SETTINGS
 # ============================================================
 
-CSRF_COOKIE_SECURE = not DEBUG
-SESSION_COOKIE_SECURE = not DEBUG
-
-SECURE_PROXY_SSL_HEADER = (
-    'HTTP_X_FORWARDED_PROTO',
-    'https'
-)
+IS_RENDER = bool(os.environ.get("RENDER_EXTERNAL_HOSTNAME"))
 
 CSRF_TRUSTED_ORIGINS = [
     'https://kitchennest.onrender.com',
 ]
 
-if os.environ.get('RENDER_EXTERNAL_HOSTNAME'):
+if IS_RENDER:
     CSRF_TRUSTED_ORIGINS.append(
         f"https://{os.environ.get('RENDER_EXTERNAL_HOSTNAME')}"
     )
 
-if not DEBUG:
-    SECURE_SSL_REDIRECT = True
+# Localhost HTTP आणि Render HTTPS
+SECURE_SSL_REDIRECT = IS_RENDER
 
+CSRF_COOKIE_SECURE = IS_RENDER
+SESSION_COOKIE_SECURE = IS_RENDER
+
+# Render reverse proxy HTTPS support
+SECURE_PROXY_SSL_HEADER = (
+    'HTTP_X_FORWARDED_PROTO',
+    'https'
+)
 
 # ============================================================
 # ERROR LOGGING
