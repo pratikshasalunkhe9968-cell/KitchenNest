@@ -210,498 +210,113 @@
 }
 
 
-/* =========================================================
-   MENU SECTION
-========================================================= */
+<!-- MENU SECTION -->
+<section class="menu-section">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <div class="section-label">OUR MENU</div>
+            <h2>Fresh From Our Home Chefs</h2>
+            <p>Discover delicious homemade dishes prepared with fresh ingredients and lots of love.</p>
+        </div>
+
+        <div class="row g-4" id="dishContainer">
+
+            {% for dish in dishes %}
+
+            <div class="col-md-6 col-lg-4 dish-item"
+                 data-category="{{ dish.category.name }}"
+                 data-search="{{ dish.name }} {{ dish.category.name }} {{ dish.chef.name }}">
+
+                <div class="dish-card">
+
+                    <div class="dish-image-wrapper">
+
+                        {% if dish.image %}
+                            <img src="{{ dish.image.url }}"
+                                 alt="{{ dish.name }}"
+                                 class="dish-image">
+                        {% else %}
+                            <div class="no-image">🍽️</div>
+                        {% endif %}
+
+                        <span class="dish-category">
+                            {{ dish.category.name }}
+                        </span>
+
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'toggle_favorite' dish.id %}"
+                               class="favorite-button">♥</a>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="dish-body">
+
+                        <h3 class="dish-name">{{ dish.name }}</h3>
+
+                        <p class="dish-description">
+                            {{ dish.description|truncatewords:18 }}
+                        </p>
+
+                        <div class="chef-name">
+                            👨‍🍳 Chef: {{ dish.chef.name }}
+                        </div>
+
+                        <div class="dish-info">
+                            <div class="dish-price">
+                                ₹{{ dish.price }}
+                            </div>
+
+                            {% if dish.availability %}
+                                <span class="available-badge">● Available</span>
+                            {% else %}
+                                <span class="unavailable-badge">● Not Available</span>
+                            {% endif %}
+                        </div>
+
+                        {% if user.is_authenticated %}
+                        <div class="dish-actions">
+
+                            {% if dish.availability %}
+                                <a href="{% url 'add_to_cart' dish.id %}"
+                                   class="add-cart-btn">
+                                    🛒 Add to Cart
+                                </a>
+                            {% else %}
+                                <button disabled class="add-cart-btn disabled">
+                                    Not Available
+                                </button>
+                            {% endif %}
+
+                            <a href="{% url 'toggle_favorite' dish.id %}"
+                               class="outline-btn">♥ Favorite</a>
+
+                            <a href="{% url 'add_review' dish.id %}"
+                               class="outline-btn">✍️ Review</a>
+
+                        </div>
+                        {% endif %}
+
+                    </div>
+                </div>
+            </div>
+
+            {% empty %}
+
+            <div class="col-12">
+                <div class="empty-dishes">
+                    <div class="empty-icon">🍽️</div>
+                    <h3>No Dishes Available</h3>
+                    <p>Our home chefs are preparing something delicious.</p>
+                </div>
+            </div>
 
-.menu-section {
-    padding: 85px 0 95px;
+            {% endfor %}
 
-    background:
-        radial-gradient(
-            circle at 10% 10%,
-            rgba(255, 188, 130, 0.12),
-            transparent 25%
-        ),
-        #fffaf5;
-}
-
-.section-heading {
-    max-width: 750px;
-    margin: 0 auto 50px;
-}
-
-.section-label {
-    display: inline-block;
-
-    color: #d65d1e;
-
-    font-size: 12px;
-    font-weight: 900;
-
-    letter-spacing: 3px;
-
-    margin-bottom: 10px;
-}
-
-.section-heading h2 {
-    color: #352219;
-
-    font-size: 42px;
-    font-weight: 900;
-
-    margin-bottom: 12px;
-}
-
-.section-heading p {
-    color: #76645b;
-
-    font-size: 16px;
-    line-height: 1.7;
-
-    margin-bottom: 0;
-}
-
-
-/* =========================================================
-   DISH CARD
-========================================================= */
-
-.dish-card {
-    height: 100%;
-
-    background: #ffffff;
-
-    border: 1px solid #f0dfd2;
-
-    border-radius: 24px;
-
-    overflow: hidden;
-
-    box-shadow:
-        0 8px 30px rgba(72, 39, 20, 0.07);
-
-    transition:
-        transform 0.35s ease,
-        box-shadow 0.35s ease,
-        border-color 0.35s ease;
-}
-
-.dish-card:hover {
-    transform: translateY(-9px);
-
-    border-color: #f2c8a8;
-
-    box-shadow:
-        0 20px 45px rgba(72, 39, 20, 0.14);
-}
-
-
-/* =========================================================
-   IMAGE
-========================================================= */
-
-.dish-image-wrapper {
-    height: 235px;
-
-    position: relative;
-    overflow: hidden;
-
-    background: #f5eee9;
-}
-
-.dish-image {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-
-    display: block;
-
-    transition:
-        transform 0.6s ease,
-        filter 0.35s ease;
-}
-
-.dish-card:hover .dish-image {
-    transform: scale(1.08);
-    filter: brightness(1.04);
-}
-
-.no-image {
-    width: 100%;
-    height: 100%;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 70px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #fff0e2,
-            #f8e1d0
-        );
-}
-
-
-/* =========================================================
-   IMAGE OVERLAY
-========================================================= */
-
-.dish-image-wrapper::after {
-    content: "";
-
-    position: absolute;
-
-    left: 0;
-    right: 0;
-    bottom: 0;
-
-    height: 90px;
-
-    background:
-        linear-gradient(
-            transparent,
-            rgba(0,0,0,0.38)
-        );
-
-    pointer-events: none;
-}
-
-
-/* =========================================================
-   CATEGORY BADGE
-========================================================= */
-
-.dish-category {
-    position: absolute;
-
-    left: 15px;
-    bottom: 15px;
-
-    z-index: 2;
-
-    background: rgba(255,255,255,0.95);
-    color: #b64d18;
-
-    padding: 7px 13px;
-
-    border-radius: 20px;
-
-    font-size: 11px;
-    font-weight: 800;
-
-    box-shadow:
-        0 5px 15px rgba(0,0,0,0.16);
-}
-
-
-/* =========================================================
-   FAVORITE
-========================================================= */
-
-.favorite-button {
-    position: absolute;
-
-    right: 15px;
-    top: 15px;
-
-    z-index: 3;
-
-    width: 43px;
-    height: 43px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: rgba(255,255,255,0.96);
-
-    border-radius: 50%;
-
-    text-decoration: none;
-
-    box-shadow:
-        0 5px 18px rgba(0,0,0,0.18);
-
-    font-size: 18px;
-
-    transition: 0.25s ease;
-}
-
-.favorite-button:hover {
-    transform: scale(1.13) rotate(-5deg);
-    background: #fff0e8;
-}
-
-
-/* =========================================================
-   CARD BODY
-========================================================= */
-
-.dish-body {
-    padding: 21px;
-}
-
-.dish-name {
-    color: #352219;
-
-    font-size: 22px;
-    font-weight: 900;
-
-    margin: 0 0 8px;
-}
-
-.dish-description {
-    color: #76645b;
-
-    font-size: 14px;
-    line-height: 1.6;
-
-    min-height: 45px;
-
-    margin-bottom: 15px;
-}
-
-.chef-name {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-
-    color: #67574f;
-
-    font-size: 13px;
-    font-weight: 600;
-
-    margin-bottom: 17px;
-}
-
-
-/* =========================================================
-   PRICE + AVAILABILITY
-========================================================= */
-
-.dish-info {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    margin-bottom: 16px;
-}
-
-.dish-price {
-    color: #c65319;
-
-    font-size: 22px;
-    font-weight: 900;
-}
-
-.available-badge,
-.unavailable-badge {
-    padding: 6px 11px;
-
-    border-radius: 30px;
-
-    font-size: 11px;
-    font-weight: 800;
-}
-
-.available-badge {
-    background: #e5f8eb;
-    color: #15803d;
-}
-
-.unavailable-badge {
-    background: #f1f1f1;
-    color: #777;
-}
-
-
-/* =========================================================
-   ACTIONS
-========================================================= */
-
-.dish-actions {
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    gap: 8px;
-}
-
-.add-cart-btn {
-    grid-column: 1 / -1;
-
-    display: block;
-
-    width: 100%;
-
-    border: none;
-
-    background: #e96f2d;
-    color: white;
-
-    padding: 12px;
-
-    border-radius: 11px;
-
-    text-align: center;
-    text-decoration: none;
-
-    font-size: 14px;
-    font-weight: 800;
-
-    transition: 0.25s ease;
-}
-
-.add-cart-btn:hover {
-    background: #c9571b;
-    color: white;
-
-    transform: translateY(-2px);
-}
-
-.add-cart-btn.disabled {
-    background: #aaa;
-    cursor: not-allowed;
-}
-
-.outline-btn {
-    display: block;
-
-    background: #fff;
-
-    color: #51443d;
-
-    border: 1px solid #eadbd1;
-
-    border-radius: 11px;
-
-    padding: 10px;
-
-    text-align: center;
-    text-decoration: none;
-
-    font-size: 13px;
-    font-weight: 700;
-
-    transition: 0.25s ease;
-}
-
-.outline-btn:hover {
-    color: #c65319;
-
-    border-color: #edb995;
-
-    background: #fff7f0;
-
-    transform: translateY(-1px);
-}
-
-.login-btn {
-    margin-top: 5px;
-}
-
-
-/* =========================================================
-   REVIEWS
-========================================================= */
-
-.reviews-box {
-    border-top: 1px solid #eee2da;
-
-    margin-top: 19px;
-    padding-top: 16px;
-}
-
-.reviews-title {
-    color: #4b382f;
-
-    font-size: 13px;
-    font-weight: 900;
-
-    margin-bottom: 10px;
-}
-
-.review-item {
-    background: #fff8f2;
-
-    border: 1px solid #f5e5d8;
-
-    border-radius: 12px;
-
-    padding: 10px;
-
-    margin-bottom: 8px;
-}
-
-.review-top {
-    display: flex;
-
-    justify-content: space-between;
-    align-items: center;
-
-    gap: 8px;
-
-    font-size: 12px;
-}
-
-.review-stars {
-    white-space: nowrap;
-}
-
-.review-item p {
-    color: #76645b;
-
-    font-size: 12px;
-    line-height: 1.5;
-
-    margin: 6px 0 0;
-}
-
-
-/* =========================================================
-   EMPTY STATE
-========================================================= */
-
-.empty-dishes {
-    max-width: 650px;
-
-    margin: 0 auto;
-
-    background: white;
-
-    border: 1px solid #f0dfd2;
-
-    border-radius: 24px;
-
-    padding: 75px 25px;
-
-    text-align: center;
-
-    box-shadow:
-        0 10px 30px rgba(72,39,20,0.07);
-}
-
-.empty-icon {
-    font-size: 70px;
-
-    margin-bottom: 12px;
-}
-
-.empty-dishes h3 {
-    color: #352219;
-
-    font-size: 25px;
-    font-weight: 900;
-}
-
-.empty-dishes p {
-    color: #76645b;
-}
+        </div>
+    </div>
+</section>
 
 
 /* =========================================================
